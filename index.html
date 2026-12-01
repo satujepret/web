@@ -2344,6 +2344,51 @@
       localStorage.setItem('sjc_member_pins_v1', JSON.stringify(map));
     }
 
+    function parseShiftedActiveRow(m, idx) {
+      const idVal = String(m.id || '').trim();
+      const joinedVal = String(m.joined || '').trim();
+      const nameVal = String(m.name || '').trim();
+      const waVal = String(m.wa || '').trim();
+      const emailVal = String(m.email || '').trim();
+      const cityVal = String(m.city || '').trim();
+      const statusVal = String(m.status || '').trim();
+
+      const looksLikeTimestamp = /GMT|202\d|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec/i.test(idVal) && !idVal.toUpperCase().startsWith('SJC-');
+      const looksLikePhone = /^[+\d\s-]{7,}$/.test(nameVal) && !/@/.test(nameVal);
+      const looksLikeEmail = /@/.test(waVal);
+      const sequentialId = 'SJC-' + String(idx + 1).padStart(3, '0');
+
+      if (looksLikeTimestamp || looksLikePhone || looksLikeEmail) {
+        const realName = joinedVal;
+        const realWa = nameVal;
+        const realEmail = waVal;
+        const realCity = emailVal || 'Indonesia';
+        const isAgreementText = /aturan keanggotaan|menyetujui|bersedia/i.test(statusVal);
+        const realStatus = (!statusVal || isAgreementText) ? 'ACTIVE' : statusVal.toUpperCase();
+
+        return {
+          id: sequentialId,
+          sheetId: idVal,
+          name: realName,
+          city: realCity,
+          wa: realWa,
+          email: realEmail,
+          status: realStatus
+        };
+      }
+
+      const isAgreementText = /aturan keanggotaan|menyetujui|bersedia/i.test(statusVal);
+      return {
+        id: sequentialId,
+        sheetId: idVal,
+        name: nameVal,
+        city: cityVal || 'Indonesia',
+        wa: waVal,
+        email: emailVal,
+        status: (!statusVal || isAgreementText) ? 'ACTIVE' : statusVal.toUpperCase()
+      };
+    }
+
     async function fetchMembersFromGoogleSheets() {
       const labelEl = document.getElementById('memberCountLabel');
       if (labelEl) labelEl.textContent = 'Menyinkronkan database anggota SJC...';
@@ -2352,14 +2397,9 @@
         const res = await fetch(SJC_GAS_WEBAPP_URL);
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.active)) {
-          members = data.active.map((m, idx) => ({
-            id: normalizeMemberId(m.id || ('SJC-' + String(idx + 1).padStart(3, '0'))),
-            name: String(m.name || '').trim(),
-            city: String(m.city || 'Indonesia').trim(),
-            wa: String(m.wa || '').trim(),
-            email: String(m.email || '').trim(),
-            status: String(m.status || 'ACTIVE').trim().toUpperCase()
-          })).filter(m => m.name);
+          members = data.active
+            .map((m, idx) => parseShiftedActiveRow(m, idx))
+            .filter(m => m.name);
 
           isDatabaseLoaded = true;
           populateCityFilterDropdown();
