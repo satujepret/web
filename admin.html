@@ -1437,14 +1437,15 @@
           return;
         }
 
-        // Gabungkan data resmi + pendaftar ke tampilan tunggal "Form Anggota SJC"
+        // Urutkan dari database paling awal (baris awal = SJC-001, SJC-002, dst.)
         const combined = [];
         const activeArr = Array.isArray(data.active) ? data.active : [];
         const pendingArr = Array.isArray(data.pending) ? data.pending : [];
 
         activeArr.forEach((item, idx) => {
+          const sequentialId = 'SJC-' + String(idx + 1).padStart(3, '0');
           combined.push({
-            sjcId: formatSjcNumber(item.id, idx + 1),
+            sjcId: sequentialId,
             date: formatShortDateIndo(item.joined),
             name: item.name || '-',
             wa: item.wa || '-',
