@@ -1708,7 +1708,7 @@
       </div>
     </section>
 
-    <!-- 07 DIREKTORI & FILTER DOMISILI MEMBER (TANPA NAMA DEVICE, 6 WEB / 4 HP + SLIDER HALUS) -->
+    <!-- 07 DIREKTORI & FILTER DOMISILI MEMBER (SINKRON REAL-TIME DARI TAB ANGGOTA SJC) -->
     <section class="dark-section reveal" id="domisili-section">
       <div class="section-watermark"></div>
       <div class="container">
@@ -1717,35 +1717,20 @@
             <span class="section-num">07</span>
             <h2 class="section-title">Filter Domisili Member</h2>
           </div>
-          <span style="font-size: 13px; color: #a3a3a3;" class="tabular-nums" id="memberCountLabel">Halaman 1</span>
+          <span style="font-size: 13px; color: #a3a3a3;" class="tabular-nums" id="memberCountLabel">Memuat data anggota...</span>
         </div>
 
         <div class="filter-toolbar reveal">
           <div class="filter-inputs">
             <select id="cityFilterSelect" class="dark-select" onchange="resetMemberPageAndRender()">
               <option value="ALL">Semua Kota / Domisili</option>
-              <option value="Jakarta">Jakarta</option>
-              <option value="Bogor">Bogor</option>
-              <option value="Depok">Depok</option>
-              <option value="Tangerang">Tangerang</option>
-              <option value="Bekasi">Bekasi</option>
-              <option value="Bandung">Bandung</option>
-              <option value="Semarang">Semarang</option>
-              <option value="Yogyakarta">Yogyakarta</option>
-              <option value="Surabaya">Surabaya</option>
-              <option value="Malang">Malang</option>
-              <option value="Denpasar">Denpasar</option>
-              <option value="Medan">Medan</option>
-              <option value="Palembang">Palembang</option>
-              <option value="Balikpapan">Balikpapan</option>
-              <option value="Makassar">Makassar</option>
             </select>
             <input id="memberSearchInput" type="text" class="dark-input" placeholder="Cari nama, ID (misal SJC-001), atau kota..." oninput="resetMemberPageAndRender()" style="min-width: 220px;" />
           </div>
 
           <div class="slider-controls">
             <button type="button" class="slider-btn" id="prevMemberSlideBtn" onclick="changeMemberSlide(-1)" aria-label="Slide Sebelumnya">‹</button>
-            <span class="tabular-nums" style="font-size: 12.5px; color: #cccccc; min-width: 56px; text-align: center;" id="memberSlideIndicator">1 / 2</span>
+            <span class="tabular-nums" style="font-size: 12.5px; color: #cccccc; min-width: 56px; text-align: center;" id="memberSlideIndicator">1 / 1</span>
             <button type="button" class="slider-btn" id="nextMemberSlideBtn" onclick="changeMemberSlide(1)" aria-label="Slide Berikutnya">›</button>
           </div>
         </div>
@@ -1756,7 +1741,7 @@
       </div>
     </section>
 
-    <!-- 08 PENDAFTARAN MULTI-STEP SLIDER & KLAIM ID LAMA (RESPONSIF ANTI-POTONG DI HP) -->
+    <!-- 08 PENDAFTARAN MULTI-STEP SLIDER & KLAIM ID LAMA -->
     <section class="dark-section reveal" id="daftar-section" style="border-top: none;">
       <div class="section-watermark"></div>
       <div class="container">
@@ -1855,8 +1840,8 @@
                     <div style="font-size: 12px; font-weight: 800; color: #ffffff; margin-bottom: 10px; text-transform: uppercase;">Langkah 3/3 — Akun Portal & Kirim</div>
                     <div class="form-grid-2">
                       <div class="form-group">
-                        <label>Username / Email Login *</label>
-                        <input type="text" id="regUser" required placeholder="username.sjc" />
+                        <label>Email Aktif *</label>
+                        <input type="email" id="regEmail" required placeholder="nama@email.com" />
                       </div>
                       <div class="form-group">
                         <label>PIN / Password Akun *</label>
@@ -1885,17 +1870,22 @@
             <span class="section-num">MIGRASI DATABASE LAMA</span>
             <h3>Klaim ID Anggota Lama</h3>
             <p class="sub">
-              Nomor urut dari database lama dijadikan ID resmi (contoh: <strong>1</strong> → <strong>SJC-001</strong>) agar anggota lama tidak perlu daftar dua kali.
+              Nomor urut dari database resmi <strong>Anggota SJC</strong> dijadikan ID permanen (contoh: <strong>1</strong> → <strong>SJC-001</strong>). Verifikasi dengan nomor WhatsApp atau email terdaftar.
             </p>
 
             <div class="form-group">
-              <label>Nomor Urut Lama atau ID SJC</label>
+              <label>Nomor Urut Lama atau ID SJC *</label>
               <input type="text" id="claimIdInput" placeholder="Contoh: 1 atau SJC-001" />
             </div>
 
             <div class="form-group">
-              <label>Set PIN / Password Aktivasi Akun</label>
-              <input type="password" id="claimPassInput" placeholder="Buat password untuk masuk portal" />
+              <label>No. WhatsApp / Email Terdaftar *</label>
+              <input type="text" id="claimContactInput" placeholder="Contoh: 0821xxxx atau email terdaftar" />
+            </div>
+
+            <div class="form-group">
+              <label>Buat PIN / Password Portal *</label>
+              <input type="password" id="claimPassInput" placeholder="Minimal 6 karakter untuk login berikutnya" />
             </div>
 
             <button type="button" class="btn-outline-light" style="width: 100%; margin-bottom: 14px;" onclick="handleClaimLegacyId()">
@@ -1903,7 +1893,7 @@
             </button>
 
             <div id="claimResultBox" style="font-size: 12.5px; color: #cccccc; background: #161616; padding: 12px; border-radius: 6px; border: 1px solid #262626;">
-              Contoh nomor urut database lama siap klaim: <strong>SJC-001</strong>, <strong>SJC-014</strong>, <strong>SJC-042</strong>.
+              Masukkan nomor urut / ID resmi dari tab <strong>Anggota SJC</strong> beserta nomor WA/email terdaftar untuk aktivasi akun.
             </div>
           </div>
         </div>
@@ -2016,7 +2006,7 @@
         <div class="form-grid-2">
           <div class="form-group">
             <label>ID Member (Jika Ada)</label>
-            <input type="text" id="evtMemberId" placeholder="Contoh: SJC-089 atau Umum" />
+            <input type="text" id="evtMemberId" placeholder="Contoh: SJC-001 atau Umum" />
           </div>
           <div class="form-group">
             <label>Domisili Kota *</label>
@@ -2038,7 +2028,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL LOGIN POP-UP ==================== -->
+  <!-- ==================== MODAL LOGIN POP-UP (TERVALIDASI KE DATABASE SHEETS) ==================== -->
   <div class="modal-backdrop" id="loginModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -2046,25 +2036,26 @@
         <button type="button" class="modal-close" onclick="closeModal('loginModal')">✕</button>
       </div>
       <p style="font-size: 12.5px; color: #a3a3a3; margin-bottom: 14px;">
-        Masuk menggunakan ID Member (contoh: <strong>SJC-089</strong> atau <strong>SJC-001</strong>) dan PIN/Password untuk mengaktifkan <strong>Harga Member</strong> di Store serta membuka ID Card QR.
+        Masuk menggunakan <strong>ID Member resmi</strong> dari tab <em>Anggota SJC</em> (contoh: <strong>SJC-001</strong>) dan verifikasi menggunakan <strong>No. WhatsApp / Email / PIN</strong> yang terdaftar di database.
       </p>
       <form onsubmit="handleMemberLogin(event)">
         <div class="form-group">
-          <label>ID Member atau Username</label>
-          <input type="text" id="loginIdInput" required placeholder="Contoh: SJC-089" />
+          <label>ID Member Resmi *</label>
+          <input type="text" id="loginIdInput" required placeholder="Contoh: SJC-001" />
         </div>
         <div class="form-group">
-          <label>PIN / Password</label>
-          <input type="password" id="loginPassInput" required placeholder="Masukkan PIN/Password" />
+          <label>No. WhatsApp / Email Terdaftar / PIN *</label>
+          <input type="text" id="loginSecretInput" required placeholder="Masukkan No. WA, Email, atau PIN aktivasi" />
         </div>
-        <button type="submit" class="btn-primary-light" style="width: 100%; justify-content: center; margin-top: 6px;">
+        <div id="loginErrorMsg" style="font-size: 12px; color: #fca5a5; margin-bottom: 10px; display: none;"></div>
+        <button type="submit" class="btn-primary-light" id="loginSubmitBtn" style="width: 100%; justify-content: center; margin-top: 4px;">
           Masuk ke Portal Member
         </button>
       </form>
       <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #262626; font-size: 12px; color: #a3a3a3; display: flex; justify-content: space-between; align-items: center;">
         <span>Belum punya akun aktif?</span>
         <button type="button" style="background: none; border: none; color: #ffffff; font-weight: 700; cursor: pointer; text-decoration: underline;" onclick="closeModal('loginModal'); goHomeAndScroll('daftar-section', 'navDaftarBtn');">
-          Daftar di Sini
+          Daftar / Klaim ID
         </button>
       </div>
     </div>
@@ -2252,24 +2243,103 @@
       }
     ];
 
-    let members = [
-      { id: 'SJC-001', name: 'Raka Pratama', city: 'Jakarta', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-014', name: 'Nadia Kusuma', city: 'Bandung', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-027', name: 'Hendra Saputra', city: 'Bogor', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-042', name: 'Bima Wijaya', city: 'Surabaya', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-058', name: 'Ayu Lestari', city: 'Yogyakarta', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-064', name: 'Reza Mahendra', city: 'Depok', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-073', name: 'Fajar Ramadhan', city: 'Makassar', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-081', name: 'Tari Wulandari', city: 'Semarang', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-089', name: 'Arya Putra', city: 'Jakarta', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-095', name: 'Galih Permana', city: 'Malang', status: 'ACTIVE', pin: '123456' }
-    ];
-
+    // Database Anggota Resmi (diisi otomatis dari Google Sheets tab Anggota SJC)
+    let members = [];
+    let isDatabaseLoaded = false;
     let loggedInMember = null;
     let selectedStoreCat = 'ALL';
     let cart = [];
     let memberSlidePage = 0;
     let currentFormStep = 0;
+
+    function normalizePhoneDigits(raw) {
+      let digits = String(raw || '').replace(/\D/g, '');
+      if (digits.startsWith('62')) digits = '0' + digits.slice(2);
+      return digits;
+    }
+
+    function normalizeMemberId(raw) {
+      const clean = String(raw || '').trim().toUpperCase();
+      const digits = clean.replace(/\D/g, '');
+      if (!digits) return clean;
+      return 'SJC-' + String(Number(digits)).padStart(3, '0');
+    }
+
+    function getSavedPinsMap() {
+      try {
+        return JSON.parse(localStorage.getItem('sjc_member_pins_v1') || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveMemberPin(memberId, pin) {
+      if (!memberId || !pin) return;
+      const map = getSavedPinsMap();
+      map[memberId] = String(pin).trim();
+      localStorage.setItem('sjc_member_pins_v1', JSON.stringify(map));
+    }
+
+    async function fetchMembersFromGoogleSheets() {
+      const labelEl = document.getElementById('memberCountLabel');
+      if (labelEl) labelEl.textContent = 'Menyinkronkan database anggota SJC...';
+
+      try {
+        const res = await fetch(SJC_GAS_WEBAPP_URL);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.active)) {
+          members = data.active.map((m, idx) => ({
+            id: normalizeMemberId(m.id || ('SJC-' + String(idx + 1).padStart(3, '0'))),
+            name: String(m.name || '').trim(),
+            city: String(m.city || 'Indonesia').trim(),
+            wa: String(m.wa || '').trim(),
+            email: String(m.email || '').trim(),
+            status: String(m.status || 'ACTIVE').trim().toUpperCase()
+          })).filter(m => m.name);
+
+          isDatabaseLoaded = true;
+          populateCityFilterDropdown();
+          renderMembers();
+          restoreSavedSession();
+        } else {
+          if (labelEl) labelEl.textContent = 'Gagal membaca data anggota';
+        }
+      } catch (err) {
+        if (labelEl) labelEl.textContent = 'Koneksi database terganggu';
+      }
+    }
+
+    function populateCityFilterDropdown() {
+      const select = document.getElementById('cityFilterSelect');
+      if (!select) return;
+      const currentVal = select.value;
+      const uniqueCities = Array.from(new Set(
+        members
+          .map(m => m.city.split(',')[0].trim())
+          .filter(Boolean)
+      )).sort((a, b) => a.localeCompare(b, 'id'));
+
+      select.innerHTML = '<option value="ALL">Semua Kota / Domisili</option>' +
+        uniqueCities.map(c => `<option value="${c}">${c}</option>`).join('');
+
+      if (uniqueCities.includes(currentVal)) {
+        select.value = currentVal;
+      }
+    }
+
+    function restoreSavedSession() {
+      try {
+        const savedId = localStorage.getItem('sjc_logged_in_member_id');
+        if (!savedId || !members.length) return;
+        const found = members.find(m => m.id === savedId && m.status === 'ACTIVE');
+        if (found) {
+          loggedInMember = { ...found };
+          syncLoginUIState();
+        } else {
+          localStorage.removeItem('sjc_logged_in_member_id');
+        }
+      } catch (e) {}
+    }
 
     function toggleMobileDrawer(forceState = null) {
       const drawer = document.getElementById('mobileDrawer');
@@ -2316,6 +2386,10 @@
 
     function openModal(id) {
       document.getElementById(id).classList.add('open');
+      if (id === 'loginModal') {
+        const errBox = document.getElementById('loginErrorMsg');
+        if (errBox) errBox.style.display = 'none';
+      }
       if (id === 'memberModal' && loggedInMember) renderMemberModalCard();
       if (id === 'cartModal') renderCart();
     }
@@ -2332,33 +2406,67 @@
       }
     }
 
-    function handleMemberLogin(e) {
+    async function handleMemberLogin(e) {
       e.preventDefault();
-      const raw = document.getElementById('loginIdInput').value.trim().toUpperCase();
-      const pass = document.getElementById('loginPassInput').value.trim();
+      const rawId = document.getElementById('loginIdInput').value.trim();
+      const secretInput = document.getElementById('loginSecretInput').value.trim();
+      const errBox = document.getElementById('loginErrorMsg');
+      const submitBtn = document.getElementById('loginSubmitBtn');
 
-      const digits = raw.replace(/\D/g, '');
-      const normalizedId = digits ? 'SJC-' + String(Number(digits)).padStart(3, '0') : raw;
+      errBox.style.display = 'none';
 
-      const found = members.find(m => m.id === normalizedId || m.name.toUpperCase() === raw);
+      if (!isDatabaseLoaded) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Memeriksa Database...';
+        await fetchMembersFromGoogleSheets();
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Masuk ke Portal Member';
+      }
+
+      const normalizedId = normalizeMemberId(rawId);
+      const found = members.find(m => m.id === normalizedId);
+
       if (!found) {
-        showToast('ID Member tidak ditemukan. Coba SJC-089 atau SJC-001');
+        errBox.textContent = `ID Member "${normalizedId}" tidak ditemukan di database resmi Anggota SJC.`;
+        errBox.style.display = 'block';
         return;
       }
-      if (pass.length < 4) {
-        showToast('PIN/Password tidak valid');
+
+      if (found.status !== 'ACTIVE') {
+        errBox.textContent = `Akun ${found.id} (${found.name}) berstatus ${found.status}. Hubungi Admin SJC.`;
+        errBox.style.display = 'block';
+        return;
+      }
+
+      // Cocokkan kredensial dengan database (No. WhatsApp terdaftar, Email terdaftar, atau PIN aktivasi)
+      const inputPhone = normalizePhoneDigits(secretInput);
+      const dbPhone = normalizePhoneDigits(found.wa);
+      const inputEmail = secretInput.toLowerCase();
+      const dbEmail = String(found.email || '').trim().toLowerCase();
+      const savedPins = getSavedPinsMap();
+      const savedPin = savedPins[found.id];
+
+      const isPhoneMatch = inputPhone.length >= 8 && dbPhone.length >= 8 && inputPhone === dbPhone;
+      const isEmailMatch = inputEmail.includes('@') && dbEmail && inputEmail === dbEmail;
+      const isPinMatch = Boolean(savedPin && secretInput === savedPin);
+
+      if (!isPhoneMatch && !isEmailMatch && !isPinMatch) {
+        errBox.textContent = 'Verifikasi gagal. Nomor WhatsApp, Email, atau PIN tidak cocok dengan data anggota di database.';
+        errBox.style.display = 'block';
         return;
       }
 
       loggedInMember = { ...found };
+      localStorage.setItem('sjc_logged_in_member_id', found.id);
       syncLoginUIState();
       closeModal('loginModal');
-      showToast(`Login berhasil! Harga Member aktif untuk ${found.name} (${found.id})`);
+      showToast(`Login berhasil! Selamat datang ${found.name} (${found.id})`);
       e.target.reset();
     }
 
     function handleLogout() {
       loggedInMember = null;
+      localStorage.removeItem('sjc_logged_in_member_id');
       syncLoginUIState();
       closeModal('memberModal');
       showToast('Logout berhasil. Kembali ke Harga Normal.');
@@ -2679,7 +2787,9 @@
       const start = memberSlidePage * pageSize;
       const slice = list.slice(start, start + pageSize);
 
-      document.getElementById('memberCountLabel').textContent = `Menampilkan ${slice.length} dari ${list.length} anggota (${pageSize}/slide)`;
+      document.getElementById('memberCountLabel').textContent = isDatabaseLoaded
+        ? `Menampilkan ${slice.length} dari ${list.length} anggota (${pageSize}/slide)`
+        : 'Memuat data anggota...';
       document.getElementById('memberSlideIndicator').textContent = `${memberSlidePage + 1} / ${totalPages}`;
       document.getElementById('prevMemberSlideBtn').disabled = memberSlidePage <= 0;
       document.getElementById('nextMemberSlideBtn').disabled = memberSlidePage >= totalPages - 1;
@@ -2784,37 +2894,33 @@
         gear: document.getElementById('regGear').value.trim(),
         genre: finalGenre,
         reason: document.getElementById('regReason').value.trim() || '-',
-        user: document.getElementById('regUser').value.trim()
+        email: document.getElementById('regEmail').value.trim()
       };
-
-      const nextNum = members.length + 90;
-      const newId = 'SJC-' + String(nextNum).padStart(3, '0');
 
       submitToAppsScriptBackground(payload);
 
       const waLines = [
         'Halo Admin SJC, saya mendaftar anggota baru:',
         '',
-        `• ID Sementara : ${newId}`,
         `• Status Akun  : PENDING`,
         `• Nama Lengkap : ${payload.name}`,
         `• No. WhatsApp : ${payload.phone}`,
+        `• Email        : ${payload.email}`,
         `• Provinsi     : ${payload.province}`,
         `• Kota/Kab     : ${payload.kabupaten}`,
         `• Instagram    : ${payload.ig}`,
         `• Perangkat    : ${payload.gear}`,
         `• Genre Minat  : ${payload.genre}`,
-        `• Username     : ${payload.user}`,
         `• Alasan Gabung: ${payload.reason}`,
         '',
         'Siap menerima tantangan seleksi masuk komunitas!'
       ].join('\n');
 
       document.getElementById('regStatusBox').innerHTML = `
-        Pendaftaran <strong>${payload.name}</strong> tercatat dengan ID <span class="tabular-nums"><strong>${newId}</strong></span> (Status: <strong>PENDING</strong>). Mengarahkan ke WhatsApp admin untuk tantangan seleksi...
+        Pendaftaran <strong>${payload.name}</strong> berhasil dikirim ke tab <strong>Form Anggota baru</strong> (Status: <strong>PENDING</strong>). Mengarahkan ke WhatsApp admin untuk tantangan seleksi...
       `;
 
-      showToast(`Pendaftaran ${newId} dikirim ke Database & WA Admin`);
+      showToast('Pendaftaran terkirim ke Google Sheets & WA Admin');
       openWhatsAppAdmin(waLines);
       e.target.reset();
       toggleCustomGenreInput();
@@ -2822,27 +2928,52 @@
       goFormStep(0);
     }
 
-    function handleClaimLegacyId() {
-      const rawInput = document.getElementById('claimIdInput').value.trim().toUpperCase();
-      const pass = document.getElementById('claimPassInput').value.trim();
-      if (!rawInput) {
-        showToast('Masukkan nomor urut lama atau ID SJC');
+    async function handleClaimLegacyId() {
+      const rawInput = document.getElementById('claimIdInput').value.trim();
+      const contactInput = document.getElementById('claimContactInput').value.trim();
+      const passInput = document.getElementById('claimPassInput').value.trim();
+      const box = document.getElementById('claimResultBox');
+
+      if (!rawInput || !contactInput || passInput.length < 4) {
+        showToast('Lengkapi ID SJC, No. WA/Email terdaftar, dan PIN (min. 4 karakter)');
         return;
       }
-      const digits = rawInput.replace(/\D/g, '');
-      const normalizedId = 'SJC-' + String(Number(digits || 0)).padStart(3, '0');
+
+      if (!isDatabaseLoaded) {
+        box.textContent = 'Memeriksa database Anggota SJC...';
+        await fetchMembersFromGoogleSheets();
+      }
+
+      const normalizedId = normalizeMemberId(rawInput);
       const found = members.find(m => m.id === normalizedId);
 
-      const box = document.getElementById('claimResultBox');
-      if (found) {
-        loggedInMember = { ...found };
-        syncLoginUIState();
-        box.innerHTML = `ID lama <strong>${found.id}</strong> atas nama <strong>${found.name}</strong> (${found.city}) aktif & otomatis login. ${pass ? 'PIN tersimpan.' : ''}`;
-        showToast(`ID Lama ${found.id} aktif & login!`);
-      } else {
-        box.innerHTML = `Nomor <strong>${normalizedId}</strong> belum ada di daftar contoh migrasi. Coba <strong>SJC-001</strong>, <strong>SJC-014</strong>, atau <strong>SJC-042</strong>.`;
-        showToast('ID lama tidak ditemukan di data contoh');
+      if (!found) {
+        box.innerHTML = `ID <strong>${normalizedId}</strong> tidak ditemukan di database resmi <strong>Anggota SJC</strong>.`;
+        showToast('ID anggota tidak ditemukan');
+        return;
       }
+
+      const inputPhone = normalizePhoneDigits(contactInput);
+      const dbPhone = normalizePhoneDigits(found.wa);
+      const inputEmail = contactInput.toLowerCase();
+      const dbEmail = String(found.email || '').trim().toLowerCase();
+
+      const isPhoneMatch = inputPhone.length >= 8 && dbPhone.length >= 8 && inputPhone === dbPhone;
+      const isEmailMatch = inputEmail.includes('@') && dbEmail && inputEmail === dbEmail;
+
+      if (!isPhoneMatch && !isEmailMatch) {
+        box.innerHTML = `Verifikasi gagal untuk <strong>${found.id}</strong>. Nomor WhatsApp atau Email tidak cocok dengan database resmi.`;
+        showToast('Data kontak tidak cocok dengan database');
+        return;
+      }
+
+      saveMemberPin(found.id, passInput);
+      loggedInMember = { ...found };
+      localStorage.setItem('sjc_logged_in_member_id', found.id);
+      syncLoginUIState();
+
+      box.innerHTML = `ID <strong>${found.id}</strong> atas nama <strong>${found.name}</strong> (${found.city}) berhasil diverifikasi & aktif!`;
+      showToast(`Aktivasi berhasil! Selamat datang ${found.name} (${found.id})`);
     }
 
     function syncNavHighlightOnScroll() {
@@ -2913,6 +3044,7 @@
       updateCartBadge();
       triggerRevealCheck();
       setTimeout(triggerRevealCheck, 150);
+      fetchMembersFromGoogleSheets();
     });
   </script>
 </body>
