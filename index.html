@@ -289,6 +289,32 @@
       background: #262626;
       border-color: #262626;
     }
+    .portal-member-btn {
+      background: #141414;
+      color: #ffffff;
+      border: 1px solid #141414;
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .portal-member-btn:hover {
+      background: #2e2e2e;
+      border-color: #2e2e2e;
+    }
+    .portal-member-btn.locked {
+      background: #f5f5f5;
+      color: #737373;
+      border-color: #d4d4d4;
+      opacity: 0.72;
+    }
     .cart-icon-only-btn {
       position: relative;
       width: 36px;
@@ -1365,9 +1391,10 @@
         padding: 7px 9px;
         font-size: 11.5px;
       }
-      .store-action-btn {
-        padding: 7px 10px;
-        font-size: 11.5px;
+      .store-action-btn,
+      .portal-member-btn {
+        padding: 7px 9px;
+        font-size: 11px;
       }
       .cart-icon-only-btn {
         width: 34px;
@@ -1428,11 +1455,16 @@
         </nav>
       </div>
 
-      <!-- Right Actions: Login -> Store -> Cart Icon Only -->
+      <!-- Right Actions: Login -> Portal Member -> Store -> Cart Icon Only -->
       <div class="header-actions">
         <button type="button" class="action-btn" id="headerLoginBtn" onclick="openLoginOrMemberModal()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span id="headerLoginLabel">Login</span>
+        </button>
+
+        <button type="button" class="portal-member-btn locked" id="headerPortalMemberBtn" onclick="handlePortalMemberButtonClick()" title="Portal Member (Wajib Login)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Portal Member</span>
         </button>
 
         <button type="button" class="store-action-btn" id="headerStoreBtn" onclick="switchView('store', 'headerStoreBtn')">
@@ -2312,51 +2344,6 @@
       localStorage.setItem('sjc_member_pins_v1', JSON.stringify(map));
     }
 
-    function parseShiftedActiveRow(m, idx) {
-      const idVal = String(m.id || '').trim();
-      const joinedVal = String(m.joined || '').trim();
-      const nameVal = String(m.name || '').trim();
-      const waVal = String(m.wa || '').trim();
-      const emailVal = String(m.email || '').trim();
-      const cityVal = String(m.city || '').trim();
-      const statusVal = String(m.status || '').trim();
-
-      // Deteksi apakah kolom di Code.gs bergeser (karena sheet Anggota SJC tidak punya kolom ID SJC di kolom A)
-      const looksLikeTimestamp = /GMT|202\d|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec/i.test(idVal) && !idVal.toUpperCase().startsWith('SJC-');
-      const looksLikePhone = /^[+\d\s-]{7,}$/.test(nameVal) && !/@/.test(nameVal);
-      const looksLikeEmail = /@/.test(waVal);
-
-      if (looksLikeTimestamp || looksLikePhone || looksLikeEmail) {
-        const realName = joinedVal;
-        const realWa = nameVal;
-        const realEmail = waVal;
-        const realCity = emailVal || 'Indonesia';
-        const isAgreementText = /aturan keanggotaan|menyetujui|bersedia/i.test(statusVal);
-        const realStatus = (!statusVal || isAgreementText) ? 'ACTIVE' : statusVal.toUpperCase();
-        const sequentialId = 'SJC-' + String(idx + 1).padStart(3, '0');
-
-        return {
-          id: sequentialId,
-          name: realName,
-          city: realCity,
-          wa: realWa,
-          email: realEmail,
-          status: realStatus
-        };
-      }
-
-      const resolvedId = idVal ? normalizeMemberId(idVal) : ('SJC-' + String(idx + 1).padStart(3, '0'));
-      const isAgreementText = /aturan keanggotaan|menyetujui|bersedia/i.test(statusVal);
-      return {
-        id: resolvedId,
-        name: nameVal,
-        city: cityVal || 'Indonesia',
-        wa: waVal,
-        email: emailVal,
-        status: (!statusVal || isAgreementText) ? 'ACTIVE' : statusVal.toUpperCase()
-      };
-    }
-
     async function fetchMembersFromGoogleSheets() {
       const labelEl = document.getElementById('memberCountLabel');
       if (labelEl) labelEl.textContent = 'Menyinkronkan database anggota SJC...';
@@ -2365,9 +2352,14 @@
         const res = await fetch(SJC_GAS_WEBAPP_URL);
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.active)) {
-          members = data.active
-            .map((m, idx) => parseShiftedActiveRow(m, idx))
-            .filter(m => m.name);
+          members = data.active.map((m, idx) => ({
+            id: normalizeMemberId(m.id || ('SJC-' + String(idx + 1).padStart(3, '0'))),
+            name: String(m.name || '').trim(),
+            city: String(m.city || 'Indonesia').trim(),
+            wa: String(m.wa || '').trim(),
+            email: String(m.email || '').trim(),
+            status: String(m.status || 'ACTIVE').trim().toUpperCase()
+          })).filter(m => m.name);
 
           isDatabaseLoaded = true;
           populateCityFilterDropdown();
@@ -2538,18 +2530,40 @@
       showToast('Logout berhasil. Kembali ke Harga Normal.');
     }
 
+    function handlePortalMemberButtonClick() {
+      if (!loggedInMember) {
+        showToast('Silakan login member terlebih dahulu untuk masuk ke Portal Member');
+        openModal('loginModal');
+        return;
+      }
+      localStorage.setItem('sjc_logged_in_member_id', loggedInMember.id);
+      localStorage.setItem('sjc_logged_in_member_data', JSON.stringify(loggedInMember));
+      window.location.href = 'member.html';
+    }
+
     function syncLoginUIState() {
       const btn = document.getElementById('headerLoginBtn');
       const label = document.getElementById('headerLoginLabel');
+      const portalBtn = document.getElementById('headerPortalMemberBtn');
       const storeBanner = document.getElementById('storePricingModeBanner');
 
       if (loggedInMember) {
         btn.classList.add('logged-in');
         label.textContent = loggedInMember.id;
+        localStorage.setItem('sjc_logged_in_member_data', JSON.stringify(loggedInMember));
+        if (portalBtn) {
+          portalBtn.classList.remove('locked');
+          portalBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Portal Member</span>`;
+        }
         storeBanner.textContent = `Status Harga: Harga Member Aktif (${loggedInMember.name} • ${loggedInMember.id})`;
       } else {
         btn.classList.remove('logged-in');
         label.textContent = 'Login';
+        localStorage.removeItem('sjc_logged_in_member_data');
+        if (portalBtn) {
+          portalBtn.classList.add('locked');
+          portalBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Portal Member</span>`;
+        }
         storeBanner.textContent = 'Status Harga: Harga Normal (Login untuk Harga Member)';
       }
 
