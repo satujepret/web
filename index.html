@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Satu Jepret Community — Komunitas Fotografi & Digital Store</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <title>Admin Panel — Satu Jepret Community</title>
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap)" rel="stylesheet">
+  <script src="[https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js](https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js)"></script>
   <style>
     :root {
       --bg-page: #050505;
@@ -49,21 +49,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Smooth Scroll Reveal Across Entire Website */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px) scale(0.99);
-      transition:
-        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
-    }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    /* Sticky Main Header */
+    /* Sticky Main Header (Identik dengan index.html) */
     .main-header {
       position: sticky;
       top: 0;
@@ -141,8 +127,19 @@
       text-transform: uppercase;
       white-space: nowrap;
     }
+    .brand-badge {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: #0a0a0a;
+      color: #ffffff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin-left: 4px;
+    }
 
-    /* Main Navigation Beside Logo (Desktop) */
+    /* Main Navigation Beside Logo */
     .desktop-nav {
       display: flex;
       align-items: center;
@@ -159,7 +156,7 @@
       background: transparent;
       color: #404040;
       border: none;
-      padding: 8px 9px;
+      padding: 8px 10px;
       font-size: 11.5px;
       font-weight: 800;
       letter-spacing: 0.02em;
@@ -172,8 +169,8 @@
     .nav-pill::after {
       content: '';
       position: absolute;
-      left: 9px;
-      right: 9px;
+      left: 10px;
+      right: 10px;
       bottom: 1px;
       height: 2px;
       background: #0a0a0a;
@@ -181,20 +178,18 @@
       transform-origin: center;
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .nav-pill:hover {
+    .nav-pill:hover,
+    .nav-pill.active {
       color: #0a0a0a;
     }
     .nav-pill:hover::after {
       transform: scaleX(0.6);
     }
-    .nav-pill.active {
-      color: #0a0a0a;
-    }
     .nav-pill.active::after {
       transform: scaleX(1);
     }
 
-    /* Mobile Drawer Dropdown */
+    /* Mobile Drawer */
     .mobile-drawer {
       display: none;
       background: #0e0e0e;
@@ -204,11 +199,6 @@
     }
     .mobile-drawer.open {
       display: block;
-      animation: drawerFade 0.24s ease;
-    }
-    @keyframes drawerFade {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
     }
     .mobile-drawer-list {
       display: grid;
@@ -228,18 +218,17 @@
       cursor: pointer;
       font-family: inherit;
     }
-    .mobile-drawer-btn:hover,
     .mobile-drawer-btn.active {
       background: #ffffff;
       color: #0a0a0a;
       border-color: #ffffff;
     }
 
-    /* Right Header Actions: Login | Store | Cart Icon */
+    /* Right Header Actions */
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       flex-shrink: 0;
     }
     .action-btn {
@@ -256,6 +245,7 @@
       gap: 6px;
       transition: all 0.2s;
       font-family: inherit;
+      text-decoration: none;
       white-space: nowrap;
     }
     .action-btn:hover {
@@ -263,12 +253,7 @@
       color: #ffffff;
       border-color: #0a0a0a;
     }
-    .action-btn.logged-in {
-      background: #0a0a0a;
-      color: #ffffff;
-      border-color: #0a0a0a;
-    }
-    .store-action-btn {
+    .btn-dark-solid {
       background: #0a0a0a;
       color: #ffffff;
       border: 1px solid #0a0a0a;
@@ -284,171 +269,11 @@
       font-family: inherit;
       white-space: nowrap;
     }
-    .store-action-btn:hover,
-    .store-action-btn.active {
+    .btn-dark-solid:hover {
       background: #262626;
-      border-color: #262626;
-    }
-    .cart-icon-only-btn {
-      position: relative;
-      width: 36px;
-      height: 36px;
-      border-radius: 6px;
-      background: #f5f5f5;
-      color: #0a0a0a;
-      border: 1px solid #d4d4d4;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s;
-      flex-shrink: 0;
-    }
-    .cart-icon-only-btn:hover {
-      background: #0a0a0a;
-      color: #ffffff;
-      border-color: #0a0a0a;
-    }
-    .badge-count {
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      background: #0a0a0a;
-      color: #ffffff;
-      border: 1.5px solid #ffffff;
-      font-size: 10px;
-      font-weight: 800;
-      min-width: 17px;
-      height: 17px;
-      padding: 0 4px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
     }
 
-    /* Hero Banner with Gradient & Full Color Background */
-    .hero {
-      position: relative;
-      background: radial-gradient(circle at 78% 42%, #2c2c2c 0%, #141414 42%, #050505 88%);
-      min-height: 490px;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border-dark);
-    }
-    .hero-bg-photo {
-      position: absolute;
-      inset: 0;
-      background-image: url('https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1600&q=80');
-      background-size: cover;
-      background-position: right center;
-      filter: contrast(1.08);
-      opacity: 0.42;
-      mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.72) 48%, rgba(0, 0, 0, 1) 100%);
-      -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.72) 48%, rgba(0, 0, 0, 1) 100%);
-      transition: transform 0.35s ease-out;
-      pointer-events: none;
-    }
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, #050505 0%, rgba(10, 10, 10, 0.86) 44%, rgba(24, 24, 24, 0.35) 76%, rgba(5, 5, 5, 0.68) 100%),
-        linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.65) 100%);
-      pointer-events: none;
-    }
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 1280px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 64px 20px;
-    }
-    .hero-content-max {
-      max-width: 680px;
-    }
-    .hero-tag {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.38);
-      border-radius: 4px;
-      margin-bottom: 16px;
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.08);
-    }
-    .hero h1 {
-      font-size: clamp(34px, 5.2vw, 56px);
-      font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-    .hero p {
-      color: #e5e5e5;
-      font-size: 15.5px;
-      max-width: 600px;
-      margin-bottom: 28px;
-    }
-    .hero-cta-group {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .btn-primary-light {
-      background: #ffffff;
-      color: #0a0a0a;
-      border: 1px solid #ffffff;
-      padding: 12px 20px;
-      border-radius: 6px;
-      font-weight: 800;
-      font-size: 12.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: all 0.22s ease;
-      font-family: inherit;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      max-width: 100%;
-    }
-    .btn-primary-light:hover {
-      background: #e5e5e5;
-      transform: translateY(-1px);
-    }
-    .btn-outline-light {
-      background: rgba(5, 5, 5, 0.45);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      padding: 12px 20px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 12.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: all 0.22s ease;
-      font-family: inherit;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      max-width: 100%;
-    }
-    .btn-outline-light:hover {
-      border-color: #ffffff;
-      background: rgba(255, 255, 255, 0.14);
-      transform: translateY(-1px);
-    }
-
-    /* Section Containers */
+    /* Container & Summary Strip */
     .container {
       max-width: 1280px;
       margin: 0 auto;
@@ -456,784 +281,285 @@
       min-width: 0;
     }
 
-    .light-section {
-      position: relative;
-      background: var(--bg-light-band);
-      color: var(--ink-dark);
-      padding: 64px 0;
-      overflow: hidden;
-    }
-    .light-section .section-watermark {
-      position: absolute;
-      inset: 0;
-      background-image: url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1400&q=70');
-      background-size: cover;
-      background-position: center;
-      opacity: 0.06;
-      pointer-events: none;
-    }
-    .light-section > .container {
-      position: relative;
-      z-index: 2;
-    }
-
-    .dark-section {
-      position: relative;
-      background: var(--bg-page);
-      color: var(--ink-light);
-      padding: 64px 0;
-      border-top: 1px solid var(--border-dark);
+    .admin-hero {
+      background: radial-gradient(circle at 80% 30%, #242424 0%, #0d0d0d 55%, #050505 100%);
       border-bottom: 1px solid var(--border-dark);
-      overflow: hidden;
+      padding: 36px 0;
     }
-    .dark-section .section-watermark {
-      position: absolute;
-      inset: 0;
-      background-image: url('https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=1400&q=70');
-      background-size: cover;
-      background-position: center;
-      opacity: 0.09;
-      pointer-events: none;
-    }
-    .dark-section > .container {
-      position: relative;
-      z-index: 2;
-    }
-
-    .section-head {
+    .admin-hero-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 16px;
-      margin-bottom: 30px;
       flex-wrap: wrap;
+      margin-bottom: 24px;
     }
-    .section-num {
-      font-size: 12px;
+    .admin-hero h1 {
+      font-size: clamp(24px, 3.6vw, 36px);
       font-weight: 900;
-      letter-spacing: 0.14em;
       text-transform: uppercase;
-      opacity: 0.65;
-      display: block;
-      margin-bottom: 4px;
-    }
-    .section-title {
-      font-size: clamp(23px, 3.2vw, 34px);
-      font-weight: 900;
       letter-spacing: -0.025em;
-      text-transform: uppercase;
-      line-height: 1.12;
-    }
-    .section-link-btn {
-      background: none;
-      border: none;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      font-family: inherit;
-    }
-
-    /* Tentang SJC Card */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-    .about-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      padding: 28px;
-      color: #0a0a0a;
-    }
-    .about-card p {
-      font-size: 14.5px;
-      color: #333333;
-      margin-bottom: 14px;
-    }
-    .about-stat-box {
-      background: #0a0a0a;
-      color: #ffffff;
-      border-radius: 10px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .birth-date-big {
-      font-size: clamp(26px, 3vw, 34px);
-      font-weight: 900;
-      letter-spacing: -0.02em;
       line-height: 1.1;
-      margin: 8px 0;
+    }
+    .admin-hero p {
+      color: #b3b3b3;
+      font-size: 13.5px;
+      margin-top: 6px;
     }
 
-    /* Kenapa Gabung SJC */
-    .value-grid {
+    .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
     }
-    .value-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      padding: 20px 16px;
-      text-align: center;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .value-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
-    }
-    .value-icon {
-      width: 42px;
-      height: 42px;
-      margin: 0 auto 12px;
-      border-radius: 999px;
-      background: #0a0a0a;
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 13px;
-    }
-    .value-card h3 {
-      font-size: 13.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-      color: #0a0a0a;
-    }
-    .value-card p {
-      font-size: 12px;
-      color: #525252;
-    }
-
-    /* Circular Program Categories Grid */
-    .circle-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 20px;
-    }
-    .circle-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      padding: 20px 14px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-    .circle-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
-      border-color: #0a0a0a;
-    }
-    .circle-thumb {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 14px;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 2px solid #0a0a0a;
-      background: #111111;
-    }
-    .circle-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .circle-card h3 {
-      font-size: 15px;
-      font-weight: 800;
-      color: #0a0a0a;
-      margin-bottom: 4px;
-    }
-    .circle-card p {
-      font-size: 12px;
-      color: #525252;
-    }
-
-    /* Upcoming Event Banner with 4:5 Poster Slot */
-    .event-banner {
-      position: relative;
-      background: #0a0a0a;
-      color: #ffffff;
-      border-radius: 12px;
-      overflow: hidden;
+    .kpi-card {
+      background: #101010;
       border: 1px solid #262626;
-      display: grid;
-      grid-template-columns: 300px 1.2fr 0.8fr;
-      align-items: stretch;
+      border-radius: 10px;
+      padding: 18px 20px;
     }
-    .event-poster-col {
-      padding: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.03);
-      border-right: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    .event-poster-box {
-      width: 100%;
-      max-width: 252px;
-      aspect-ratio: 4 / 5;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: #151515;
-    }
-    .event-poster-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .event-banner-main {
-      position: relative;
-      z-index: 2;
-      padding: 32px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .event-pill {
-      display: inline-block;
-      width: fit-content;
-      background: #ffffff;
-      color: #0a0a0a;
+    .kpi-label {
       font-size: 11px;
-      font-weight: 900;
+      font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 4px;
-      margin-bottom: 12px;
-    }
-    .event-banner-main h3 {
-      font-size: clamp(22px, 2.8vw, 30px);
-      font-weight: 900;
-      line-height: 1.14;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .event-banner-main p {
-      color: #d4d4d4;
-      font-size: 14px;
-      margin-bottom: 20px;
-    }
-    .event-banner-side {
-      position: relative;
-      z-index: 2;
-      background: rgba(255, 255, 255, 0.04);
-      border-left: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 16px;
-    }
-    .event-meta-item {
-      font-size: 13px;
-      color: #e5e5e5;
-    }
-    .event-meta-item span {
-      display: block;
-      font-size: 11px;
-      color: #9ca3af;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    /* Product Grid (4:5 Thumbnail Aspect Ratio) */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-    .product-card {
-      background: #ffffff;
-      color: #0a0a0a;
-      border: 1px solid #d4d4d4;
-      border-radius: 8px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
-    }
-    .product-img-wrap {
-      position: relative;
-      aspect-ratio: 4 / 5;
-      background: #141414;
-      overflow: hidden;
-    }
-    .product-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-    .product-card:hover .product-img-wrap img {
-      transform: scale(1.04);
-    }
-    .badge-top {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: #0a0a0a;
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 8px;
-      border-radius: 3px;
-    }
-    .product-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .product-cat {
-      font-size: 11px;
-      font-weight: 700;
-      color: #737373;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 4px;
-    }
-    .product-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #0a0a0a;
+      color: #a3a3a3;
       margin-bottom: 6px;
-    }
-    .product-meta {
-      font-size: 12px;
-      color: #525252;
-      margin-bottom: 12px;
-      flex: 1;
-    }
-    .product-price-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 10px;
-      border-top: 1px solid #ececec;
-      gap: 8px;
-    }
-    .price-main {
-      font-size: 15px;
-      font-weight: 900;
-      color: #0a0a0a;
-    }
-    .price-sub-note {
-      font-size: 11px;
-      color: #525252;
       display: block;
     }
-    .btn-add-cart-icon {
-      background: #0a0a0a;
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.1;
       color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 8px 11px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
-      font-family: inherit;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
     }
-    .btn-add-cart-icon:hover {
-      background: #2b2b2b;
-      transform: translateY(-1px);
-    }
-    .btn-dark-sm {
-      background: #0a0a0a;
-      color: #ffffff;
-      border: none;
-      border-radius: 5px;
-      padding: 8px 11px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s;
-      font-family: inherit;
-    }
-    .btn-dark-sm:hover {
-      background: #2b2b2b;
+    .kpi-sub {
+      font-size: 12px;
+      color: #8a8a8a;
+      margin-top: 6px;
     }
 
-    /* Jurnal Feed Section */
-    .ig-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+    /* Main Light Workspace Band */
+    .workspace-band {
+      background: var(--bg-light-band);
+      color: var(--ink-dark);
+      padding: 36px 0 64px;
+      min-height: 70vh;
     }
-    .ig-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      overflow: hidden;
-      color: #0a0a0a;
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .ig-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
-    }
-    .ig-thumb {
-      aspect-ratio: 1 / 1;
-      background: #121212;
-      overflow: hidden;
-      position: relative;
-    }
-    .ig-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-    }
-    .ig-card:hover .ig-thumb img {
-      transform: scale(1.03);
-    }
-    .ig-caption {
-      padding: 12px 14px;
-      font-size: 12.5px;
-      color: #262626;
-      flex: 1;
-    }
-    .ig-meta {
-      padding: 8px 14px 12px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #737373;
+
+    .toolbar-row {
       display: flex;
       justify-content: space-between;
-    }
-
-    /* Filter Domisili Slider */
-    .filter-toolbar {
-      display: flex;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 20px;
-      align-items: center;
-      justify-content: space-between;
     }
-    .filter-inputs {
+    .tab-group {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      flex: 1;
     }
-    .dark-input,
-    .dark-select {
-      background: #121212;
-      color: #ffffff;
-      border: 1px solid #333333;
+    .tab-btn {
+      background: #ffffff;
+      color: #0a0a0a;
+      border: 1px solid #cfcfcf;
       border-radius: 6px;
-      padding: 10px 13px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: #0a0a0a;
+      color: #ffffff;
+      border-color: #0a0a0a;
+    }
+    .tab-pill-num {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.2);
+    }
+
+    .filter-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .light-input,
+    .light-select {
+      background: #ffffff;
+      color: #0a0a0a;
+      border: 1px solid #c4c4c4;
+      border-radius: 6px;
+      padding: 9px 12px;
       font-size: 13px;
       font-family: inherit;
       outline: none;
-      max-width: 100%;
     }
-    .dark-input:focus,
-    .dark-select:focus {
-      border-color: #ffffff;
+    .light-input:focus,
+    .light-select:focus {
+      border-color: #0a0a0a;
     }
-    .slider-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .slider-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 6px;
-      border: 1px solid #383838;
-      background: #141414;
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: grid;
-      place-items: center;
-    }
-    .slider-btn:hover:not(:disabled) {
+
+    /* Data Table Card */
+    .table-card {
       background: #ffffff;
-      color: #0a0a0a;
-      border-color: #ffffff;
+      border: 1px solid #d4d4d4;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
     }
-    .slider-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
     }
-    .member-slider-stage {
-      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      text-align: left;
     }
-    .member-slider-stage.sliding {
-      opacity: 0;
-      transform: translateX(14px);
+    thead {
+      background: #0a0a0a;
+      color: #ffffff;
     }
-    .member-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    .member-card {
-      background: #101010;
-      border: 1px solid #262626;
-      border-radius: 8px;
-      padding: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      min-width: 0;
-    }
-    .member-id-badge {
+    th {
+      padding: 12px 14px;
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.08em;
-      padding: 3px 8px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 4px;
-      display: inline-block;
-      margin-bottom: 6px;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
-    .member-card h4 {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 3px;
-      word-break: break-word;
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid #ececec;
+      font-size: 13px;
+      vertical-align: top;
+      color: #171717;
     }
-    .member-card p {
-      font-size: 12.5px;
-      color: #a3a3a3;
+    tbody tr:hover {
+      background: #fafafa;
     }
-    .status-pill {
+
+    .badge-status {
       display: inline-block;
       font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       padding: 3px 8px;
       border-radius: 4px;
-      background: #ffffff;
-      color: #0a0a0a;
       text-transform: uppercase;
-      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .badge-pending {
+      background: #f3f4f6;
+      color: #111827;
+      border: 1px solid #9ca3af;
+    }
+    .badge-active {
+      background: #0a0a0a;
+      color: #ffffff;
+    }
+    .badge-nonaktif {
+      background: #ffffff;
+      color: #737373;
+      border: 1px dashed #a3a3a3;
     }
 
-    /* Multi-Step Form Slider & Legacy ID Claim (Clip-Safe on Mobile) */
-    .split-forms {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      gap: 24px;
-      width: 100%;
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    .panel-box {
-      background: #101010;
-      border: 1px solid #262626;
-      border-radius: 10px;
-      padding: 24px;
-      min-width: 0;
-      max-width: 100%;
-      overflow: hidden;
-    }
-    .panel-box h3 {
-      font-size: 18px;
+    .btn-xs {
+      padding: 6px 9px;
+      font-size: 11.5px;
       font-weight: 800;
+      border-radius: 5px;
+      cursor: pointer;
+      border: 1px solid #0a0a0a;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: all 0.18s;
+    }
+    .btn-xs-dark {
+      background: #0a0a0a;
+      color: #ffffff;
+    }
+    .btn-xs-dark:hover {
+      background: #2b2b2b;
+    }
+    .btn-xs-outline {
+      background: #ffffff;
+      color: #0a0a0a;
+    }
+    .btn-xs-outline:hover {
+      background: #0a0a0a;
+      color: #ffffff;
+    }
+
+    /* Admin Panels for Event, Store & Sync */
+    .grid-2-panels {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .white-panel {
+      background: #ffffff;
+      border: 1px solid #d4d4d4;
+      border-radius: 10px;
+      padding: 22px;
+      min-width: 0;
+    }
+    .white-panel h3 {
+      font-size: 16px;
+      font-weight: 900;
       text-transform: uppercase;
       margin-bottom: 6px;
     }
-    .panel-box .sub {
+    .white-panel p.desc {
       font-size: 13px;
-      color: #a3a3a3;
+      color: #525252;
       margin-bottom: 16px;
-    }
-    .step-indicator {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .step-dot {
-      flex: 1;
-      height: 5px;
-      border-radius: 999px;
-      background: #262626;
-      transition: background 0.3s ease;
-    }
-    .step-dot.active {
-      background: #ffffff;
-    }
-    .form-slider-viewport {
-      overflow: hidden;
-      position: relative;
-      width: 100%;
-    }
-    .form-slider-track {
-      display: flex;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-      width: 100%;
-    }
-    .form-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      min-width: 0;
-    }
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 12px;
     }
     .form-group {
       margin-bottom: 12px;
-      min-width: 0;
     }
     .form-group label {
       display: block;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #cccccc;
+      color: #262626;
       margin-bottom: 5px;
     }
     .form-group input,
     .form-group select,
     .form-group textarea {
       width: 100%;
-      max-width: 100%;
-      background: #181818;
-      color: #ffffff;
-      border: 1px solid #333333;
+      background: #fafafa;
+      color: #0a0a0a;
+      border: 1px solid #c4c4c4;
       border-radius: 6px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       font-size: 13px;
       font-family: inherit;
       outline: none;
     }
     .form-group textarea {
-      min-height: 78px;
+      min-height: 76px;
       resize: vertical;
-    }
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: #ffffff;
-    }
-    .slide-nav-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* Store View Filter Bar */
-    .store-filter-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .filter-chip {
-      background: #ffffff;
-      color: #0a0a0a;
-      border: 1px solid #0a0a0a;
-      border-radius: 999px;
-      padding: 7px 15px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-      font-family: inherit;
-    }
-    .filter-chip.active,
-    .filter-chip:hover {
-      background: #0a0a0a;
-      color: #ffffff;
-    }
-
-    /* Footer */
-    .site-footer {
-      background: #050505;
-      color: #d4d4d4;
-      border-top: 1px solid #262626;
-      padding-top: 52px;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
-      gap: 28px;
-      padding-bottom: 40px;
-    }
-    .footer-col h4 {
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 14px;
-    }
-    .footer-col ul {
-      list-style: none;
-    }
-    .footer-col li {
-      margin-bottom: 8px;
-      font-size: 13px;
-    }
-    .footer-col button {
-      background: none;
-      border: none;
-      color: #a3a3a3;
-      font-size: 13px;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .footer-col button:hover {
-      color: #ffffff;
-    }
-    .footer-bottom {
-      background: #000000;
-      border-top: 1px solid #1f1f1f;
-      padding: 16px 20px;
-      font-size: 12px;
-      color: #8a8a8a;
-    }
-    .footer-bottom-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
     }
 
     /* Modals */
@@ -1246,12 +572,9 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      opacity: 0;
-      transition: opacity 0.25s ease;
     }
     .modal-backdrop.open {
       display: flex;
-      opacity: 1;
     }
     .modal-card {
       background: #111111;
@@ -1263,11 +586,6 @@
       padding: 24px;
       max-height: 90vh;
       overflow-y: auto;
-      transform: translateY(12px) scale(0.98);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .modal-backdrop.open .modal-card {
-      transform: translateY(0) scale(1);
     }
     .modal-head {
       display: flex;
@@ -1287,24 +605,53 @@
       cursor: pointer;
       font-weight: 800;
     }
+    .dark-modal-input {
+      width: 100%;
+      background: #181818;
+      color: #ffffff;
+      border: 1px solid #333333;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      margin-bottom: 12px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #050505;
+      color: #a3a3a3;
+      border-top: 1px solid #262626;
+      padding: 24px 20px;
+      font-size: 12.5px;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
     .toast {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: #ffffff;
-      color: #0a0a0a;
+      background: #0a0a0a;
+      color: #ffffff;
+      border: 1px solid #333333;
       padding: 12px 18px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 800;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
       z-index: 70;
       opacity: 0;
       transform: translateY(12px);
       transition: all 0.25s ease;
       pointer-events: none;
-      max-width: calc(100vw - 32px);
     }
     .toast.show {
       opacity: 1;
@@ -1318,1008 +665,463 @@
       .mobile-menu-toggle {
         display: inline-flex;
       }
-      .about-grid,
-      .event-banner,
-      .split-forms,
-      .footer-grid {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-2-panels {
         grid-template-columns: minmax(0, 1fr);
-      }
-      .event-poster-col {
-        border-right: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      }
-      .event-banner-side {
-        border-left: none;
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
-      }
-      .product-grid,
-      .ig-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .circle-grid,
-      .value-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .member-grid {
-        grid-template-columns: repeat(2, 1fr);
       }
     }
 
     @media (max-width: 640px) {
       .header-inner {
         padding: 9px 14px;
-        gap: 8px;
-      }
-      .header-left-group {
-        gap: 10px;
-      }
-      .brand-mark {
-        width: 34px;
-        height: 34px;
-        font-size: 12.5px;
       }
       .brand-title {
         font-size: 12.5px;
       }
-      .action-btn {
-        padding: 7px 9px;
-        font-size: 11.5px;
-      }
-      .store-action-btn {
-        padding: 7px 10px;
-        font-size: 11.5px;
-      }
-      .cart-icon-only-btn {
-        width: 34px;
-        height: 34px;
+      .kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
       .container {
         padding: 0 14px;
-      }
-      .panel-box {
-        padding: 18px 14px;
-      }
-      .product-grid,
-      .ig-grid,
-      .circle-grid,
-      .value-grid,
-      .form-grid-2 {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .member-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-      }
-      .member-card {
-        padding: 12px;
-      }
-      .slide-nav-row .btn-primary-light,
-      .slide-nav-row .btn-outline-light {
-        width: 100%;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Sticky Header (Menu Beside Logo on Desktop, Toggle Garis Tiga on HP) -->
+  <!-- Sticky Main Header (Selaras dengan index.html) -->
   <header class="main-header">
     <div class="header-inner">
       <div class="header-left-group">
-        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggleBtn" onclick="toggleMobileDrawer()" aria-label="Buka Menu Navigasi" aria-expanded="false">
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggleBtn" onclick="toggleMobileDrawer()" aria-label="Buka Menu Admin">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
 
-        <button type="button" class="brand-logo" onclick="switchView('home', 'navHomeBtn')">
+        <button type="button" class="brand-logo" onclick="switchAdminSection('members-panel', 'navDbBtn')">
           <div class="brand-mark">SJC</div>
-          <div class="brand-title">Satu Jepret Community</div>
+          <div class="brand-title">Satu Jepret Community <span class="brand-badge">Admin</span></div>
         </button>
 
-        <!-- Main Navigation Beside Logo (Desktop) -->
-        <nav class="desktop-nav" id="mainNavStrip" aria-label="Menu Utama">
-          <button type="button" class="nav-pill active" id="navHomeBtn" onclick="switchView('home', 'navHomeBtn')">Beranda</button>
-          <button type="button" class="nav-pill" id="navTentangBtn" onclick="goHomeAndScroll('tentang-section', 'navTentangBtn')">Tentang</button>
-          <button type="button" class="nav-pill" id="navKenapaBtn" onclick="goHomeAndScroll('kenapa-section', 'navKenapaBtn')">Kenapa SJC</button>
-          <button type="button" class="nav-pill" id="navProgramBtn" onclick="goHomeAndScroll('program-section', 'navProgramBtn')">Program</button>
-          <button type="button" class="nav-pill" id="navEventBtn" onclick="goHomeAndScroll('event-section', 'navEventBtn')">Event</button>
-          <button type="button" class="nav-pill" id="navJurnalBtn" onclick="goHomeAndScroll('jurnal-section', 'navJurnalBtn')">Jurnal</button>
-          <button type="button" class="nav-pill" id="navDomisiliBtn" onclick="goHomeAndScroll('domisili-section', 'navDomisiliBtn')">Domisili</button>
-          <button type="button" class="nav-pill" id="navDaftarBtn" onclick="goHomeAndScroll('daftar-section', 'navDaftarBtn')">Daftar</button>
+        <nav class="desktop-nav" id="adminDesktopNav">
+          <button type="button" class="nav-pill active" id="navDbBtn" onclick="switchAdminSection('members-panel', 'navDbBtn')">Database Anggota</button>
+          <button type="button" class="nav-pill" id="navEventBtn" onclick="switchAdminSection('event-panel', 'navEventBtn')">Agenda Event</button>
+          <button type="button" class="nav-pill" id="navStoreBtn" onclick="switchAdminSection('store-panel', 'navStoreBtn')">SJC Store</button>
+          <button type="button" class="nav-pill" id="navSyncBtn" onclick="switchAdminSection('sync-panel', 'navSyncBtn')">Sinkronisasi Sheets</button>
         </nav>
       </div>
 
-      <!-- Right Actions: Login -> Store -> Cart Icon Only -->
       <div class="header-actions">
-        <button type="button" class="action-btn" id="headerLoginBtn" onclick="openLoginOrMemberModal()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <span id="headerLoginLabel">Login</span>
+        <button type="button" class="action-btn" id="adminSessionBtn" onclick="openModal('adminLoginModal')">
+          <span id="adminSessionLabel">Login Admin</span>
         </button>
-
-        <button type="button" class="store-action-btn" id="headerStoreBtn" onclick="switchView('store', 'headerStoreBtn')">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          <span>Store</span>
-        </button>
-
-        <button type="button" class="cart-icon-only-btn" onclick="openModal('cartModal')" aria-label="Keranjang" title="Keranjang">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-          <span class="badge-count tabular-nums" id="cartCountBadge">0</span>
-        </button>
+        <a href="index.html" class="btn-dark-solid" style="text-decoration: none;">
+          <span>Web Utama ↗</span>
+        </a>
       </div>
     </div>
 
-    <!-- Ringkasan Menu Toggle Garis Tiga pada HP -->
     <div class="mobile-drawer" id="mobileDrawer">
       <div class="mobile-drawer-list">
-        <button type="button" class="mobile-drawer-btn active" id="mNavHomeBtn" onclick="mobileNavAction(() => switchView('home', 'navHomeBtn'), 'mNavHomeBtn')">Beranda</button>
-        <button type="button" class="mobile-drawer-btn" id="mNavTentangBtn" onclick="mobileNavAction(() => goHomeAndScroll('tentang-section', 'navTentangBtn'), 'mNavTentangBtn')">Tentang</button>
-        <button type="button" class="mobile-drawer-btn" id="mNavKenapaBtn" onclick="mobileNavAction(() => goHomeAndScroll('kenapa-section', 'navKenapaBtn'), 'mNavKenapaBtn')">Kenapa SJC</button>
-        <button type="button" class="mobile-drawer-btn" id="mNavProgramBtn" onclick="mobileNavAction(() => goHomeAndScroll('program-section', 'navProgramBtn'), 'mNavProgramBtn')">Program</button>
-        <button type="button" class="mobile-drawer-btn" id="mNavEventBtn" onclick="mobileNavAction(() => goHomeAndScroll('event-section', 'navEventBtn'), 'mNavEventBtn')">Event</button>
-        <button type="button" class="mobile-drawer-btn" id="mNavJurnalBtn" onclick="mobileNavAction(() => goHomeAndScroll('jurnal-section', 'navJurnalBtn'), 'mNavJurnalBtn')">Jurnal</button>
-        <button type="button" class="mobile-drawer-btn" id="mNavDomisiliBtn" onclick="mobileNavAction(() => goHomeAndScroll('domisili-section', 'navDomisiliBtn'), 'mNavDomisiliBtn')">Domisili</button>
-        <button type="button" class="mobile-drawer-btn" id="mNavDaftarBtn" onclick="mobileNavAction(() => goHomeAndScroll('daftar-section', 'navDaftarBtn'), 'mNavDaftarBtn')">Daftar</button>
+        <button type="button" class="mobile-drawer-btn active" id="mNavDbBtn" onclick="mobileNavClick('members-panel', 'navDbBtn', 'mNavDbBtn')">Database Anggota</button>
+        <button type="button" class="mobile-drawer-btn" id="mNavEventBtn" onclick="mobileNavClick('event-panel', 'navEventBtn', 'mNavEventBtn')">Agenda Event</button>
+        <button type="button" class="mobile-drawer-btn" id="mNavStoreBtn" onclick="mobileNavClick('store-panel', 'navStoreBtn', 'mNavStoreBtn')">SJC Store</button>
+        <button type="button" class="mobile-drawer-btn" id="mNavSyncBtn" onclick="mobileNavClick('sync-panel', 'navSyncBtn', 'mNavSyncBtn')">Sinkronisasi Sheets</button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== VIEW 1: BERANDA SJC ==================== -->
-  <main id="homeView">
-
-    <!-- Hero Banner -->
-    <section class="hero reveal is-visible">
-      <div class="hero-bg-photo" id="heroParallaxBg"></div>
-      <div class="hero-overlay"></div>
-      <div class="hero-inner">
-        <div class="hero-content-max">
-          <span class="hero-tag">Satu Jepret Community</span>
-          <h1>Satu Frame, Cerita Lintas Nusantara.</h1>
-          <p>
-            Wadah belajar, berbagi karya, dan bertumbuh bagi fotografer dari berbagai daerah melalui program rutin
-            <strong>Webinar</strong>, <strong>Bedah Foto</strong>, <strong>Setoran Foto</strong>, <strong>SJC Talk</strong>, dan <strong>Edit Bareng</strong>.
-          </p>
-          <div class="hero-cta-group">
-            <button type="button" class="btn-primary-light" onclick="scrollToSection('daftar-section', 'navDaftarBtn')">Gabung & Ikut Tantangan</button>
-            <button type="button" class="btn-outline-light" onclick="switchView('store', 'headerStoreBtn')">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-              <span>Buka SJC Store</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 01 TENTANG SATU JEPRET COMMUNITY -->
-    <section class="light-section reveal" id="tentang-section">
-      <div class="section-watermark"></div>
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-num">01</span>
-            <h2 class="section-title">Tentang Satu Jepret Community</h2>
-          </div>
-        </div>
-
-        <div class="about-grid reveal">
-          <div class="about-card">
-            <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 10px;">Ruang Belajar & Silaturahmi Fotografer Lintas Kota</h3>
-            <p>
-              <strong>Satu Jepret Community (SJC)</strong> lahir pada <strong>14 Juni 2024</strong> sebagai ruang kumpul pegiat fotografi dari berbagai daerah di Indonesia—mulai dari pengguna kamera ponsel hingga DSLR dan mirrorless.
-            </p>
-            <p style="margin-bottom: 0;">
-              Fokus utama SJC adalah menjaga konsistensi berkarya tanpa sekat alat maupun jarak geografis, melalui diskusi teknis yang membumi, ulasan karya yang membangun, serta alur keanggotaan terstruktur dengan sistem seleksi tantangan.
-            </p>
-          </div>
-
-          <div class="about-stat-box">
-            <div>
-              <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #a3a3a3;">Tanggal Berdiri</span>
-              <div class="birth-date-big tabular-nums">14 Juni 2024</div>
-              <p style="font-size: 13px; color: #cccccc;">Komunitas fotografi terbuka dengan ID QR permanen & program daring-luring terpadu.</p>
-            </div>
-            <div style="border-top: 1px solid #262626; padding-top: 14px; margin-top: 16px; display: flex; justify-content: space-between; font-size: 12.5px;">
-              <span>5 Program Utama</span>
-              <span class="tabular-nums">Lintas Provinsi</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 KENAPA GABUNG SATU JEPRET? -->
-    <section class="light-section reveal" id="kenapa-section" style="padding-top: 10px;">
-      <div class="section-watermark"></div>
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-num">02</span>
-            <h2 class="section-title">Kenapa Gabung Satu Jepret?</h2>
-          </div>
-        </div>
-
-        <div class="value-grid">
-          <div class="value-card reveal">
-            <div class="value-icon">01</div>
-            <h3>Seleksi Tantangan</h3>
-            <p>Form masuk ke WA admin & tantangan dulu sebelum ACC agar komunitas tetap aktif.</p>
-          </div>
-          <div class="value-card reveal">
-            <div class="value-icon">02</div>
-            <h3>QR ID Permanen</h3>
-            <p>QR Code 2D melekat pada ID anggota untuk verifikasi status dan check-in acara.</p>
-          </div>
-          <div class="value-card reveal">
-            <div class="value-icon">03</div>
-            <h3>Lintas Domisili</h3>
-            <p>Terhubung dengan sesama anggota dari berbagai kota untuk hunting & kolaborasi.</p>
-          </div>
-          <div class="value-card reveal">
-            <div class="value-icon">04</div>
-            <h3>Klaim ID Lama</h3>
-            <p>Nomor urut database lama tetap dipakai tanpa perlu daftar ulang dari awal.</p>
-          </div>
-          <div class="value-card reveal">
-            <div class="value-icon">05</div>
-            <h3>Harga Member Store</h3>
-            <p>Login sebagai member otomatis mendapat potongan harga aset digital di SJC Store.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 PROGRAM RUTIN KOMUNITAS -->
-    <section class="light-section reveal" id="program-section" style="padding-top: 10px;">
-      <div class="section-watermark"></div>
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-num">03</span>
-            <h2 class="section-title">Program Rutin Komunitas</h2>
-          </div>
-          <button type="button" class="section-link-btn" onclick="switchView('store', 'headerStoreBtn')">Lihat Produk Digital →</button>
-        </div>
-
-        <div class="circle-grid">
-          <div class="circle-card reveal" onclick="showProgramInfo('Webinar', 'Sesi materi terstruktur bersama praktisi dan mentor fotografi lintas genre.')">
-            <div class="circle-thumb">
-              <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400&q=75" alt="Webinar" />
-            </div>
-            <h3>Webinar</h3>
-            <p>Kelas teori & praktik fotografi terarah</p>
-          </div>
-
-          <div class="circle-card reveal" onclick="showProgramInfo('Bedah Foto', 'Evaluasi komposisi, pencahayaan, dan storytelling karya member secara langsung.')">
-            <div class="circle-thumb">
-              <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=400&q=75" alt="Bedah Foto" />
-            </div>
-            <h3>Bedah Foto</h3>
-            <p>Ulasan teknis & cerita di balik frame</p>
-          </div>
-
-          <div class="circle-card reveal" onclick="showProgramInfo('Setoran Foto', 'Tantangan tema berkala untuk melatih konsistensi memotret dan eksplorasi sudut pandang.')">
-            <div class="circle-thumb">
-              <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=400&q=75" alt="Setoran Foto" />
-            </div>
-            <h3>Setoran Foto</h3>
-            <p>Kiriman karya bertema & apresiasi rutin</p>
-          </div>
-
-          <div class="circle-card reveal" onclick="showProgramInfo('SJC Talk', 'Ruang obrolan santai membahas perjalanan kreatif, etika kerja, dan dinamika komunitas.')">
-            <div class="circle-thumb">
-              <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=400&q=75" alt="SJC Talk" />
-            </div>
-            <h3>SJC Talk</h3>
-            <p>Diskusi terbuka seputar dunia kreatif</p>
-          </div>
-
-          <div class="circle-card reveal" onclick="showProgramInfo('Edit Bareng', 'Sesi olah RAW, color grading, dan workflow pasca-produksi bersama.')">
-            <div class="circle-thumb">
-              <img src="https://images.unsplash.com/photo-1554048612-b6a482bc6727?auto=format&fit=crop&w=400&q=75" alt="Edit Bareng" />
-            </div>
-            <h3>Edit Bareng</h3>
-            <p>Praktik olah warna & alur editing</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 BANNER KHUSUS INFORMASI EVENT YANG AKAN DIADAKAN -->
-    <section class="light-section reveal" id="event-section" style="padding-top: 10px;">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-num">04</span>
-            <h2 class="section-title">Agenda & Event Mendatang</h2>
-          </div>
-        </div>
-
-        <div class="event-banner reveal">
-          <div class="event-poster-col">
-            <div class="event-poster-box">
-              <img id="upcomingEventPosterImg" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&h=1000&q=85" alt="Poster Event SJC 4:5" />
-            </div>
-          </div>
-
-          <div class="event-banner-main">
-            <span class="event-pill">UPCOMING EVENT • TERBUKA UNTUK MEMBER</span>
-            <h3>SJC Talk & Bedah Foto: Storytelling Cahaya Alami</h3>
-            <p>
-              Sesi diskusi interaktif membedah cara membangun emosi lewat cahaya natural dan komposisi kuat, dilanjutkan sesi bedah karya member terpilih secara live.
-            </p>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <button type="button" class="btn-primary-light" onclick="openModal('eventRegModal')">
-                Daftar Event
-              </button>
-              <button type="button" class="btn-outline-light" onclick="scrollToSection('daftar-section', 'navDaftarBtn')">
-                Belum Member? Daftar Dulu
-              </button>
-            </div>
-          </div>
-
-          <div class="event-banner-side">
-            <div class="event-meta-item">
-              <span>Jadwal Pelaksanaan</span>
-              <strong class="tabular-nums">Sabtu, 19 Desember 2026 • 19.30 WIB</strong>
-            </div>
-            <div class="event-meta-item">
-              <span>Media / Lokasi</span>
-              <strong>Live Zoom Meeting & Streaming Komunitas</strong>
-            </div>
-            <div class="event-meta-item">
-              <span>Benefit Peserta</span>
-              <strong>Materi PDF, File Latihan RAW & E-Certificate</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 PRODUK DIGITAL KOMUNITAS (PREVIEW STORE • RASIO 4:5) -->
-    <section class="light-section reveal" style="padding-top: 10px;">
-      <div class="section-watermark"></div>
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-num">05</span>
-            <h2 class="section-title">Produk Digital Komunitas</h2>
-          </div>
-          <button type="button" class="section-link-btn" onclick="switchView('store', 'headerStoreBtn')">Lihat Semua di Store →</button>
-        </div>
-
-        <div class="product-grid" id="homeFeaturedProducts"></div>
-      </div>
-    </section>
-
-    <!-- 06 JURNAL / KONTEN TERHUBUNG LANGSUNG DENGAN IG SJC -->
-    <section class="light-section reveal" id="jurnal-section" style="padding-top: 10px; padding-bottom: 68px;">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-num">06</span>
-            <h2 class="section-title">Jurnal & Update @satujepretcommunity</h2>
-          </div>
-          <a href="https://www.instagram.com/satujepretcommunity/" target="_blank" rel="noopener" class="section-link-btn">
-            Lihat Instagram SJC →
-          </a>
-        </div>
-
-        <div id="sjcJurnalEmbedContainer" class="reveal">
-          <div class="ig-grid" id="jurnalFeedGrid"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 07 DIREKTORI & FILTER DOMISILI MEMBER (TANPA NAMA DEVICE, 6 WEB / 4 HP + SLIDER HALUS) -->
-    <section class="dark-section reveal" id="domisili-section">
-      <div class="section-watermark"></div>
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-num">07</span>
-            <h2 class="section-title">Filter Domisili Member</h2>
-          </div>
-          <span style="font-size: 13px; color: #a3a3a3;" class="tabular-nums" id="memberCountLabel">Halaman 1</span>
-        </div>
-
-        <div class="filter-toolbar reveal">
-          <div class="filter-inputs">
-            <select id="cityFilterSelect" class="dark-select" onchange="resetMemberPageAndRender()">
-              <option value="ALL">Semua Kota / Domisili</option>
-              <option value="Jakarta">Jakarta</option>
-              <option value="Bogor">Bogor</option>
-              <option value="Depok">Depok</option>
-              <option value="Tangerang">Tangerang</option>
-              <option value="Bekasi">Bekasi</option>
-              <option value="Bandung">Bandung</option>
-              <option value="Semarang">Semarang</option>
-              <option value="Yogyakarta">Yogyakarta</option>
-              <option value="Surabaya">Surabaya</option>
-              <option value="Malang">Malang</option>
-              <option value="Denpasar">Denpasar</option>
-              <option value="Medan">Medan</option>
-              <option value="Palembang">Palembang</option>
-              <option value="Balikpapan">Balikpapan</option>
-              <option value="Makassar">Makassar</option>
-            </select>
-            <input id="memberSearchInput" type="text" class="dark-input" placeholder="Cari nama, ID (misal SJC-001), atau kota..." oninput="resetMemberPageAndRender()" style="min-width: 220px;" />
-          </div>
-
-          <div class="slider-controls">
-            <button type="button" class="slider-btn" id="prevMemberSlideBtn" onclick="changeMemberSlide(-1)" aria-label="Slide Sebelumnya">‹</button>
-            <span class="tabular-nums" style="font-size: 12.5px; color: #cccccc; min-width: 56px; text-align: center;" id="memberSlideIndicator">1 / 2</span>
-            <button type="button" class="slider-btn" id="nextMemberSlideBtn" onclick="changeMemberSlide(1)" aria-label="Slide Berikutnya">›</button>
-          </div>
-        </div>
-
-        <div class="member-slider-stage" id="memberSliderStage">
-          <div class="member-grid" id="memberDirectoryGrid"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 08 PENDAFTARAN MULTI-STEP SLIDER & KLAIM ID LAMA (RESPONSIF ANTI-POTONG DI HP) -->
-    <section class="dark-section reveal" id="daftar-section" style="border-top: none;">
-      <div class="section-watermark"></div>
-      <div class="container">
-        <div class="split-forms reveal">
-          <!-- Form Pendaftaran Multi-Step Slider -->
-          <div class="panel-box">
-            <span class="section-num">FORMULIR TERINTEGRASI GOOGLE FORM</span>
-            <h3>Pendaftaran Anggota Baru</h3>
-            <p class="sub">
-              Isi bertahap dalam 3 langkah ringkas. Data otomatis tersinkron ke Google Form/Sheets (status <strong>PENDING</strong>) dan langsung mengarah ke WhatsApp admin dengan format baris yang rapi.
-            </p>
-
-            <div class="step-indicator">
-              <div class="step-dot active" id="stepDot0"></div>
-              <div class="step-dot" id="stepDot1"></div>
-              <div class="step-dot" id="stepDot2"></div>
-            </div>
-
-            <form id="multiStepRegForm" onsubmit="handleNewRegistration(event)">
-              <div class="form-slider-viewport">
-                <div class="form-slider-track" id="formSliderTrack">
-                  <!-- Slide 1: Identitas & Provinsi + Kota/Kabupaten Terpecah -->
-                  <div class="form-slide">
-                    <div style="font-size: 12px; font-weight: 800; color: #ffffff; margin-bottom: 10px; text-transform: uppercase;">Langkah 1/3 — Identitas & Domisili</div>
-                    <div class="form-grid-2">
-                      <div class="form-group">
-                        <label>Nama Lengkap *</label>
-                        <input type="text" id="regName" required placeholder="Nama lengkap kamu" />
-                      </div>
-                      <div class="form-group">
-                        <label>Nomor WhatsApp Aktif *</label>
-                        <input type="tel" id="regPhone" required placeholder="08xxxxxxxxxx" />
-                      </div>
-                    </div>
-
-                    <div class="form-grid-2">
-                      <div class="form-group">
-                        <label>Provinsi *</label>
-                        <select id="regProvince" onchange="populateKabupatenByProvince()" required></select>
-                      </div>
-                      <div class="form-group">
-                        <label>Kota / Kabupaten *</label>
-                        <select id="regKabupaten" required></select>
-                      </div>
-                    </div>
-
-                    <div class="slide-nav-row" style="justify-content: flex-end;">
-                      <button type="button" class="btn-primary-light" onclick="goFormStep(1)">Lanjut ke Gear & Minat →</button>
-                    </div>
-                  </div>
-
-                  <!-- Slide 2: Fotografi, Gear, Genre Custom & Alasan Paragraf -->
-                  <div class="form-slide">
-                    <div style="font-size: 12px; font-weight: 800; color: #ffffff; margin-bottom: 10px; text-transform: uppercase;">Langkah 2/3 — Profil Fotografi</div>
-                    <div class="form-grid-2">
-                      <div class="form-group">
-                        <label>Akun Instagram *</label>
-                        <input type="text" id="regIg" required placeholder="@username" />
-                      </div>
-                      <div class="form-group">
-                        <label>Perangkat / Kamera Utama *</label>
-                        <input type="text" id="regGear" required placeholder="Contoh: Sony A6000 / Smartphone" />
-                      </div>
-                    </div>
-
-                    <div class="form-group">
-                      <label>Genre Fotografi Diminati</label>
-                      <select id="regGenre" onchange="toggleCustomGenreInput()">
-                        <option value="Street & Human Interest">Street & Human Interest</option>
-                        <option value="Portrait & Wedding">Portrait & Wedding</option>
-                        <option value="Landscape & Nature">Landscape & Nature</option>
-                        <option value="Product & Commercial">Product & Commercial</option>
-                        <option value="Mobile Photography">Mobile Photography</option>
-                        <option value="CUSTOM">Lainnya (Ketik Sendiri)</option>
-                      </select>
-                    </div>
-
-                    <div class="form-group" id="customGenreWrap" style="display: none;">
-                      <label>Tulis Genre Fotografi Kamu *</label>
-                      <input type="text" id="regGenreCustom" placeholder="Contoh: Macro, Astrophotography, Stage, dll." />
-                    </div>
-
-                    <div class="form-group">
-                      <label>Alasan Gabung SJC</label>
-                      <textarea id="regReason" placeholder="Ceritakan alasan kamu ingin bergabung, target belajar, dan harapan di Satu Jepret Community..."></textarea>
-                    </div>
-
-                    <div class="slide-nav-row">
-                      <button type="button" class="btn-outline-light" onclick="goFormStep(0)">← Sebelumnya</button>
-                      <button type="button" class="btn-primary-light" onclick="goFormStep(2)">Lanjut Buat Akun →</button>
-                    </div>
-                  </div>
-
-                  <!-- Slide 3: Akun Portal & Submit -->
-                  <div class="form-slide">
-                    <div style="font-size: 12px; font-weight: 800; color: #ffffff; margin-bottom: 10px; text-transform: uppercase;">Langkah 3/3 — Akun Portal & Kirim</div>
-                    <div class="form-grid-2">
-                      <div class="form-group">
-                        <label>Username / Email Login *</label>
-                        <input type="text" id="regUser" required placeholder="username.sjc" />
-                      </div>
-                      <div class="form-group">
-                        <label>PIN / Password Akun *</label>
-                        <input type="password" id="regPass" required placeholder="Minimal 6 karakter" />
-                      </div>
-                    </div>
-
-                    <p style="font-size: 12px; color: #a3a3a3; margin-bottom: 10px;">
-                      Dengan menekan kirim, data tersinkron ke database pendaftaran SJC (status <strong>PENDING</strong>) dan membuka WhatsApp admin dengan format baris rapi untuk tantangan seleksi.
-                    </p>
-
-                    <div class="slide-nav-row">
-                      <button type="button" class="btn-outline-light" onclick="goFormStep(1)">← Sebelumnya</button>
-                      <button type="submit" class="btn-primary-light">Kirim Form & Minta Tantangan WA</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </form>
-
-            <div id="regStatusBox" style="margin-top: 14px; font-size: 12.5px; color: #d4d4d4;"></div>
-          </div>
-
-          <!-- Klaim ID Member Lama -->
-          <div class="panel-box">
-            <span class="section-num">MIGRASI DATABASE LAMA</span>
-            <h3>Klaim ID Anggota Lama</h3>
-            <p class="sub">
-              Nomor urut dari database lama dijadikan ID resmi (contoh: <strong>1</strong> → <strong>SJC-001</strong>) agar anggota lama tidak perlu daftar dua kali.
-            </p>
-
-            <div class="form-group">
-              <label>Nomor Urut Lama atau ID SJC</label>
-              <input type="text" id="claimIdInput" placeholder="Contoh: 1 atau SJC-001" />
-            </div>
-
-            <div class="form-group">
-              <label>Set PIN / Password Aktivasi Akun</label>
-              <input type="password" id="claimPassInput" placeholder="Buat password untuk masuk portal" />
-            </div>
-
-            <button type="button" class="btn-outline-light" style="width: 100%; margin-bottom: 14px;" onclick="handleClaimLegacyId()">
-              Verifikasi & Aktifkan ID Lama
-            </button>
-
-            <div id="claimResultBox" style="font-size: 12.5px; color: #cccccc; background: #161616; padding: 12px; border-radius: 6px; border: 1px solid #262626;">
-              Contoh nomor urut database lama siap klaim: <strong>SJC-001</strong>, <strong>SJC-014</strong>, <strong>SJC-042</strong>.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== VIEW 2: SJC DIGITAL STORE ==================== -->
-  <section id="storeView" class="light-section reveal" style="display: none; min-height: 75vh;">
-    <div class="section-watermark"></div>
+  <!-- Admin Summary Header -->
+  <section class="admin-hero">
     <div class="container">
-      <div class="section-head">
+      <div class="admin-hero-top">
         <div>
-          <span class="section-num">SJC DIGITAL STORE</span>
-          <h2 class="section-title">Preset, Action PS & Sistem Fotografer</h2>
+          <h1>Portal Pengurus & Big Database SJC</h1>
+          <p>Terhubung dengan struktur <strong>Databse Anggota SJC</strong> (Form Anggota baru • Anggota SJC • Admin SJC).</p>
         </div>
-        <button type="button" class="btn-dark-sm" style="padding: 10px 16px; font-size: 12.5px;" onclick="switchView('home', 'navHomeBtn')">
-          ← Kembali ke Beranda
-        </button>
-      </div>
-
-      <div class="store-filter-bar">
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;" id="storeFilterBar">
-          <button type="button" class="filter-chip active" data-cat="ALL" onclick="setStoreCategory('ALL', this)">Semua Produk</button>
-          <button type="button" class="filter-chip" data-cat="Preset" onclick="setStoreCategory('Preset', this)">Preset (XMP/DNG)</button>
-          <button type="button" class="filter-chip" data-cat="Action PS" onclick="setStoreCategory('Action PS', this)">Action Photoshop</button>
-          <button type="button" class="filter-chip" data-cat="Sistem Fotografer" onclick="setStoreCategory('Sistem Fotografer', this)">Sistem Fotografer</button>
-          <button type="button" class="filter-chip" data-cat="E-Book" onclick="setStoreCategory('E-Book', this)">E-Book & Panduan</button>
-        </div>
-
-        <div id="storePricingModeBanner" style="font-size: 12.5px; font-weight: 700; background: #ffffff; border: 1px solid #0a0a0a; padding: 6px 12px; border-radius: 6px;">
-          Status Harga: Harga Normal (Login untuk Harga Member)
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn-xs btn-xs-outline" style="padding: 9px 14px;" onclick="syncFromGoogleSheets()">↻ Tarik Data Sheets</button>
+          <button type="button" class="btn-xs btn-xs-outline" style="padding: 9px 14px;" onclick="exportActiveMembersCSV()">Export CSV Anggota</button>
+          <button type="button" class="btn-xs btn-xs-dark" style="padding: 9px 14px; border-color: #ffffff;" onclick="openModal('addMemberModal')">+ Tambah Anggota Manual</button>
         </div>
       </div>
 
-      <div class="product-grid" id="storeProductGrid"></div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Form Anggota Baru (Pending)</span>
+          <div class="kpi-value tabular-nums" id="kpiPendingCount">0</div>
+          <div class="kpi-sub">Menunggu tantangan & ACC</div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Anggota SJC (Active)</span>
+          <div class="kpi-value tabular-nums" id="kpiActiveCount">0</div>
+          <div class="kpi-sub">ID Resmi SJC-001 dst.</div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Pengurus / Admin SJC</span>
+          <div class="kpi-value tabular-nums" id="kpiAdminCount">0</div>
+          <div class="kpi-sub">Tim inti komunitas</div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Sebaran Kota / Kab</span>
+          <div class="kpi-value tabular-nums" id="kpiCityCount">0</div>
+          <div class="kpi-sub">Wilayah anggota aktif</div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="site-footer reveal">
-    <div class="container footer-grid">
-      <div class="footer-col">
-        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
-          <div class="brand-mark" style="background: #ffffff; color: #0a0a0a;">SJC</div>
-          <div>
-            <div style="color: #ffffff; font-weight: 800; font-size: 15px;">SATU JEPRET COMMUNITY</div>
-            <div style="font-size: 11.5px; color: #8a8a8a;">Komunitas Fotografi Lintas Daerah</div>
+  <!-- Main Workspace -->
+  <main class="workspace-band">
+    <div class="container">
+
+      <!-- ==================== PANEL 1: DATABASE ANGGOTA (3 TAB EXCEL) ==================== -->
+      <section id="members-panel">
+        <div class="toolbar-row">
+          <div class="tab-group">
+            <button type="button" class="tab-btn active" id="tabPendingBtn" onclick="setDatabaseTab('PENDING')">
+              <span>Form Anggota Baru</span>
+              <span class="tab-pill-num tabular-nums" id="badgeTabPending">0</span>
+            </button>
+            <button type="button" class="tab-btn" id="tabActiveBtn" onclick="setDatabaseTab('ACTIVE')">
+              <span>Anggota SJC</span>
+              <span class="tab-pill-num tabular-nums" id="badgeTabActive">0</span>
+            </button>
+            <button type="button" class="tab-btn" id="tabAdminBtn" onclick="setDatabaseTab('ADMIN')">
+              <span>Admin SJC</span>
+              <span class="tab-pill-num tabular-nums" id="badgeTabAdmin">0</span>
+            </button>
+          </div>
+
+          <div class="filter-controls">
+            <input type="text" id="adminSearchInput" class="light-input" placeholder="Cari nama, ID, WA, atau kota..." oninput="renderAdminTable()" style="min-width: 230px;" />
+            <select id="adminProgramFilter" class="light-select" onchange="renderAdminTable()">
+              <option value="ALL">Semua Kesediaan Program</option>
+              <option value="Ya">Bersedia Ikut Program</option>
+              <option value="Tidak">Kesibukan Lain</option>
+            </select>
           </div>
         </div>
-        <p style="font-size: 13px; color: #a3a3a3;">
-          Komunitas fotografi lintas wilayah dengan program rutin terstruktur, ID QR permanen, dan SJC Digital Store.
-        </p>
-      </div>
 
-      <div class="footer-col">
-        <h4>Program SJC</h4>
-        <ul>
-          <li><button type="button" onclick="goHomeAndScroll('program-section', 'navProgramBtn')">Webinar</button></li>
-          <li><button type="button" onclick="goHomeAndScroll('program-section', 'navProgramBtn')">Bedah Foto</button></li>
-          <li><button type="button" onclick="goHomeAndScroll('program-section', 'navProgramBtn')">Setoran Foto</button></li>
-          <li><button type="button" onclick="goHomeAndScroll('program-section', 'navProgramBtn')">SJC Talk & Edit Bareng</button></li>
-        </ul>
-      </div>
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <thead id="adminTableHead"></thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-      <div class="footer-col">
-        <h4>Navigasi Cepat</h4>
-        <ul>
-          <li><button type="button" onclick="goHomeAndScroll('tentang-section', 'navTentangBtn')">Tentang SJC</button></li>
-          <li><button type="button" onclick="goHomeAndScroll('event-section', 'navEventBtn')">Agenda Event</button></li>
-          <li><button type="button" onclick="goHomeAndScroll('jurnal-section', 'navJurnalBtn')">Jurnal SJC</button></li>
-          <li><button type="button" onclick="switchView('store', 'headerStoreBtn')">SJC Store</button></li>
-        </ul>
-      </div>
+      <!-- ==================== PANEL 2: KELOLA AGENDA EVENT ==================== -->
+      <section id="event-panel" style="display: none;">
+        <div class="grid-2-panels">
+          <div class="white-panel">
+            <h3>Pengaturan Banner Event Mendatang</h3>
+            <p class="desc">Perbarui judul, jadwal, dan URL poster rasio 4:5 yang tampil di halaman utama SJC.</p>
+            <form onsubmit="saveEventConfig(event)">
+              <div class="form-group">
+                <label>Judul Event</label>
+                <input type="text" id="cfgEventTitle" value="SJC Talk & Bedah Foto: Storytelling Cahaya Alami" required />
+              </div>
+              <div class="form-group">
+                <label>Jadwal & Waktu</label>
+                <input type="text" id="cfgEventSchedule" value="Sabtu, 19 Desember 2026 • 19.30 WIB" required />
+              </div>
+              <div class="form-group">
+                <label>Media / Lokasi</label>
+                <input type="text" id="cfgEventLocation" value="Live Zoom Meeting & Streaming Komunitas" required />
+              </div>
+              <div class="form-group">
+                <label>URL Gambar Poster (Rasio 4:5)</label>
+                <input type="url" id="cfgEventPoster" value="[https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&h=1000&q=85](https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&h=1000&q=85)" required />
+              </div>
+              <div class="form-group">
+                <label>Deskripsi Singkat Acara</label>
+                <textarea id="cfgEventDesc">Sesi diskusi interaktif membedah cara membangun emosi lewat cahaya natural dan komposisi kuat, dilanjutkan sesi bedah karya member terpilih secara live.</textarea>
+              </div>
+              <button type="submit" class="btn-dark-solid" style="width: 100%; justify-content: center;">Simpan Konfigurasi Event</button>
+            </form>
+          </div>
 
-      <div class="footer-col">
-        <h4>Admin & Seleksi</h4>
-        <p style="font-size: 12.5px; color: #a3a3a3; margin-bottom: 12px;">
-          Konfirmasi tantangan seleksi pendaftaran atau pembelian aset digital via WhatsApp Admin.
-        </p>
-        <button type="button" class="btn-outline-light" style="padding: 9px 14px; font-size: 12px;" onclick="openWhatsAppAdmin('Halo Admin SJC,\nSaya ingin terhubung dengan komunitas Satu Jepret Community.')">
-          Chat WhatsApp Admin
-        </button>
-      </div>
+          <div class="white-panel">
+            <h3>Pratinjau Poster 4:5 & Ringkasan</h3>
+            <p class="desc">Pastikan poster menggunakan rasio 4:5 agar proporsional di PC maupun HP.</p>
+            <div style="display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap;">
+              <img id="previewEventPosterImg" src="[https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&h=1000&q=85](https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&h=1000&q=85)" alt="Preview Poster 4:5" style="width: 160px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; border: 1px solid #0a0a0a;" />
+              <div style="flex: 1; min-width: 200px;">
+                <span class="badge-status badge-active" style="margin-bottom: 8px;">UPCOMING EVENT</span>
+                <h4 id="previewEventTitleText" style="font-size: 16px; font-weight: 800; margin-bottom: 6px;">SJC Talk & Bedah Foto: Storytelling Cahaya Alami</h4>
+                <p id="previewEventScheduleText" style="font-size: 13px; color: #404040; margin-bottom: 6px;" class="tabular-nums">Sabtu, 19 Desember 2026 • 19.30 WIB</p>
+                <p id="previewEventDescText" style="font-size: 12.5px; color: #525252;">Sesi diskusi interaktif membedah cara membangun emosi lewat cahaya natural dan komposisi kuat.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PANEL 3: KATALOG SJC STORE ==================== -->
+      <section id="store-panel" style="display: none;">
+        <div class="grid-2-panels">
+          <div class="white-panel">
+            <h3>Tambah Produk Digital Baru</h3>
+            <p class="desc">Produk otomatis memakai pengaturan Harga Normal dan Harga Member (saat login).</p>
+            <form onsubmit="handleAddStoreProduct(event)">
+              <div class="form-group">
+                <label>Nama Produk Digital</label>
+                <input type="text" id="newProdTitle" required placeholder="Contoh: SJC Street Contrast Preset" />
+              </div>
+              <div class="form-group">
+                <label>Kategori</label>
+                <select id="newProdCat">
+                  <option value="Preset">Preset (XMP/DNG)</option>
+                  <option value="Action PS">Action Photoshop</option>
+                  <option value="Sistem Fotografer">Sistem Fotografer</option>
+                  <option value="E-Book">E-Book & Panduan</option>
+                </select>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group">
+                  <label>Harga Normal (Rp)</label>
+                  <input type="number" id="newProdPrice" required placeholder="75000" />
+                </div>
+                <div class="form-group">
+                  <label>Harga Member (Rp)</label>
+                  <input type="number" id="newProdMemberPrice" required placeholder="50000" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Format File</label>
+                <input type="text" id="newProdFormat" required placeholder="XMP & DNG" />
+              </div>
+              <button type="submit" class="btn-dark-solid" style="width: 100%; justify-content: center;">+ Tambahkan ke Katalog</button>
+            </form>
+          </div>
+
+          <div class="white-panel">
+            <h3>Daftar Produk Digital Aktif</h3>
+            <p class="desc">Kelola katalog produk yang tampil di SJC Digital Store.</p>
+            <div id="adminStoreList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PANEL 4: SINKRONISASI BIG DATABASE SHEETS ==================== -->
+      <section id="sync-panel" style="display: none;">
+        <div class="grid-2-panels">
+          <div class="white-panel">
+            <h3>Koneksi Google Apps Script (Big Database)</h3>
+            <p class="desc">
+              Terhubung ke Web App Google Apps Script dari spreadsheet <strong>Databse Anggota SJC</strong> agar setiap ACC di portal admin langsung memperbarui tab <em>Form Anggota baru</em> dan <em>Anggota SJC</em>.
+            </p>
+            <div class="form-group">
+              <label>URL Web App Google Apps Script</label>
+              <input type="url" id="gasWebAppUrlInput" placeholder="[https://script.google.com/macros/s/xxxxx/exec](https://script.google.com/macros/s/xxxxx/exec)" />
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-dark-solid" onclick="saveGasUrl()">Simpan Endpoint</button>
+              <button type="button" class="action-btn" onclick="syncFromGoogleSheets()">Tarik Data Terbaru</button>
+            </div>
+          </div>
+
+          <div class="white-panel">
+            <h3>Import CSV dari Spreadsheet</h3>
+            <p class="desc">
+              Pilih file <code>.csv</code> hasil unduhan dari tab <em>Form Anggota baru</em> atau <em>Anggota SJC</em> untuk langsung dimuat ke tabel admin.
+            </p>
+            <div class="form-group">
+              <label>Target Tab Database</label>
+              <select id="csvImportTarget">
+                <option value="PENDING">Form Anggota baru (Status PENDING)</option>
+                <option value="ACTIVE">Anggota SJC (Terbitkan ID SJC-xxx)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Pilih File CSV</label>
+              <input type="file" id="csvFileInput" accept=".csv" onchange="handleCsvUpload(event)" />
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
+  </main>
 
-    <div class="footer-bottom">
-      <div class="footer-bottom-inner">
-        <div class="tabular-nums">© 2024–2026 Satu Jepret Community. Seluruh hak cipta dilindungi.</div>
-        <div>QR 2D Permanen • Store Terintegrasi</div>
-      </div>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>Satu Jepret Community</strong> • Admin & Big Database Management</div>
+      <div class="tabular-nums">Struktur: Form Anggota baru • Anggota SJC • Admin SJC</div>
     </div>
   </footer>
 
-  <!-- ==================== MODAL FORM PENDAFTARAN EVENT ==================== -->
-  <div class="modal-backdrop" id="eventRegModal">
+  <!-- ==================== MODAL LOGIN ADMIN ==================== -->
+  <div class="modal-backdrop" id="adminLoginModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 style="font-size: 16px; font-weight: 800; text-transform: uppercase;">Form Daftar Event SJC</h3>
-        <button type="button" class="modal-close" onclick="closeModal('eventRegModal')">✕</button>
+        <h3 style="font-size: 16px; font-weight: 800; text-transform: uppercase;">Login Pengurus / Admin SJC</h3>
+        <button type="button" class="modal-close" onclick="closeModal('adminLoginModal')">✕</button>
       </div>
       <p style="font-size: 12.5px; color: #a3a3a3; margin-bottom: 14px;">
-        Event: <strong>SJC Talk & Bedah Foto: Storytelling Cahaya Alami</strong> (Sabtu, 19 Desember 2026 • 19.30 WIB). Isi data di bawah lalu kirim ke WhatsApp Admin.
+        Pilih nama pengurus dari tab <strong>Admin SJC</strong> dan masukkan PIN akses admin.
       </p>
-      <form onsubmit="handleEventRegistrationSubmit(event)">
-        <div class="form-group">
-          <label>Nama Lengkap *</label>
-          <input type="text" id="evtName" required placeholder="Nama peserta" />
-        </div>
-        <div class="form-grid-2">
-          <div class="form-group">
-            <label>ID Member (Jika Ada)</label>
-            <input type="text" id="evtMemberId" placeholder="Contoh: SJC-089 atau Umum" />
-          </div>
-          <div class="form-group">
-            <label>Domisili Kota *</label>
-            <input type="text" id="evtCity" required placeholder="Contoh: Jakarta Timur" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Nomor WhatsApp Aktif *</label>
-          <input type="tel" id="evtPhone" required placeholder="08xxxxxxxxxx" />
-        </div>
-        <div class="form-group">
-          <label>Catatan / Pertanyaan untuk Sesi Event</label>
-          <textarea id="evtNote" placeholder="Opsional: topik atau pertanyaan yang ingin dibahas..."></textarea>
-        </div>
-        <button type="submit" class="btn-primary-light" style="width: 100%; justify-content: center; margin-top: 4px;">
-          Kirim Pendaftaran Event ke WA
+      <form onsubmit="handleAdminLogin(event)">
+        <label style="display:block; font-size:11px; font-weight:700; text-transform:uppercase; color:#cccccc; margin-bottom:5px;">Akun Pengurus (Tab Admin SJC)</label>
+        <select id="adminSelectLogin" class="dark-modal-input">
+          <option value="Rohman">Rohman (089640047789)</option>
+          <option value="Amirah Athifah Effendi">Amirah Athifah Effendi</option>
+          <option value="Yassar abiyyu">Yassar abiyyu</option>
+          <option value="Rowi">Rowi</option>
+          <option value="Elia Putra Wicaksono">Elia Putra Wicaksono</option>
+          <option value="Budi">Budi</option>
+        </select>
+        <label style="display:block; font-size:11px; font-weight:700; text-transform:uppercase; color:#cccccc; margin-bottom:5px;">PIN Admin</label>
+        <input type="password" id="adminPinInput" class="dark-modal-input" required placeholder="Masukkan PIN (contoh: 123456)" />
+        <button type="submit" class="btn-dark-solid" style="width: 100%; justify-content: center; background: #ffffff; color: #0a0a0a; border-color: #ffffff; padding: 11px;">
+          Masuk Dashboard Admin
         </button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL LOGIN POP-UP ==================== -->
-  <div class="modal-backdrop" id="loginModal">
+  <!-- ==================== MODAL DETAIL & QR MEMBER ==================== -->
+  <div class="modal-backdrop" id="detailMemberModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 style="font-size: 16px; font-weight: 800; text-transform: uppercase;">Login Member SJC</h3>
-        <button type="button" class="modal-close" onclick="closeModal('loginModal')">✕</button>
+        <h3 style="font-size: 16px; font-weight: 800; text-transform: uppercase;">Detail Anggota & QR ID</h3>
+        <button type="button" class="modal-close" onclick="closeModal('detailMemberModal')">✕</button>
       </div>
-      <p style="font-size: 12.5px; color: #a3a3a3; margin-bottom: 14px;">
-        Masuk menggunakan ID Member (contoh: <strong>SJC-089</strong> atau <strong>SJC-001</strong>) dan PIN/Password untuk mengaktifkan <strong>Harga Member</strong> di Store serta membuka ID Card QR.
-      </p>
-      <form onsubmit="handleMemberLogin(event)">
-        <div class="form-group">
-          <label>ID Member atau Username</label>
-          <input type="text" id="loginIdInput" required placeholder="Contoh: SJC-089" />
-        </div>
-        <div class="form-group">
-          <label>PIN / Password</label>
-          <input type="password" id="loginPassInput" required placeholder="Masukkan PIN/Password" />
-        </div>
-        <button type="submit" class="btn-primary-light" style="width: 100%; justify-content: center; margin-top: 6px;">
-          Masuk ke Portal Member
+      <div id="detailMemberBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL TAMBAH ANGGOTA MANUAL ==================== -->
+  <div class="modal-backdrop" id="addMemberModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="font-size: 16px; font-weight: 800; text-transform: uppercase;">Tambah Data ke Database</h3>
+        <button type="button" class="modal-close" onclick="closeModal('addMemberModal')">✕</button>
+      </div>
+      <form onsubmit="handleManualAddMember(event)">
+        <input type="text" id="addName" class="dark-modal-input" required placeholder="Nama Lengkap" />
+        <input type="tel" id="addWa" class="dark-modal-input" required placeholder="Nomor WhatsApp (08xxx)" />
+        <input type="email" id="addEmail" class="dark-modal-input" placeholder="Email" />
+        <input type="text" id="addCity" class="dark-modal-input" required placeholder="Asal Kota / Kabupaten" />
+        <input type="text" id="addIg" class="dark-modal-input" placeholder="Username atau Link Instagram" />
+        <select id="addStatus" class="dark-modal-input">
+          <option value="PENDING">Masukkan ke Form Anggota baru (PENDING)</option>
+          <option value="ACTIVE">Langsung ACC ke Anggota SJC (ACTIVE)</option>
+        </select>
+        <button type="submit" class="btn-dark-solid" style="width: 100%; justify-content: center; background: #ffffff; color: #0a0a0a; border-color: #ffffff; padding: 11px;">
+          Simpan ke Database
         </button>
       </form>
-      <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #262626; font-size: 12px; color: #a3a3a3; display: flex; justify-content: space-between; align-items: center;">
-        <span>Belum punya akun aktif?</span>
-        <button type="button" style="background: none; border: none; color: #ffffff; font-weight: 700; cursor: pointer; text-decoration: underline;" onclick="closeModal('loginModal'); goHomeAndScroll('daftar-section', 'navDaftarBtn');">
-          Daftar di Sini
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL PROFIL & QR ID PERMANEN ==================== -->
-  <div class="modal-backdrop" id="memberModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 style="font-size: 16px; font-weight: 800; text-transform: uppercase;">Kartu Member & QR Permanen</h3>
-        <button type="button" class="modal-close" onclick="closeModal('memberModal')">✕</button>
-      </div>
-      <div style="background: #181818; border: 1px solid #2e2e2e; border-radius: 8px; padding: 18px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-bottom: 16px;">
-        <div id="modalQrCanvas" style="background: #ffffff; padding: 8px; border-radius: 6px;"></div>
-        <div>
-          <span class="status-pill" style="margin-bottom: 6px;">ACTIVE • HARGA MEMBER AKTIF</span>
-          <h4 id="modalMemberName" style="font-size: 18px; font-weight: 800;">-</h4>
-          <p class="tabular-nums" style="font-size: 13px; color: #cccccc;">ID Permanen: <strong id="modalMemberId">-</strong></p>
-          <p style="font-size: 12.5px; color: #a3a3a3;" id="modalMemberCity">-</p>
-          <p style="font-size: 11px; color: #8a8a8a; margin-top: 8px;" class="tabular-nums" id="modalVerifyUrl"></p>
-        </div>
-      </div>
-      <div style="display: flex; gap: 10px;">
-        <button type="button" class="btn-primary-light" style="flex: 1; justify-content: center;" onclick="closeModal('memberModal'); switchView('store', 'headerStoreBtn');">Belanja Harga Member</button>
-        <button type="button" class="btn-outline-light" onclick="handleLogout()">Logout</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL KERANJANG STORE ==================== -->
-  <div class="modal-backdrop" id="cartModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 style="font-size: 16px; font-weight: 800; text-transform: uppercase;">Keranjang Produk Digital</h3>
-        <button type="button" class="modal-close" onclick="closeModal('cartModal')">✕</button>
-      </div>
-      <div id="cartItemsContainer" style="margin-bottom: 16px;"></div>
-      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #262626; padding-top: 14px; margin-bottom: 16px;">
-        <span style="font-size: 13px; color: #a3a3a3;" id="cartPriceTierNote">Total (Harga Normal)</span>
-        <strong style="font-size: 17px;" class="tabular-nums" id="cartTotalText">Rp 0</strong>
-      </div>
-      <div style="display: flex; gap: 10px;">
-        <button type="button" class="btn-primary-light" style="flex: 1; justify-content: center;" onclick="checkoutCartWhatsApp()">Checkout via WhatsApp</button>
-        <button type="button" class="btn-outline-light" onclick="clearCart()">Kosongkan</button>
-      </div>
     </div>
   </div>
 
   <div class="toast" id="toastBox"></div>
 
   <script>
-    const ADMIN_WA_NUMBER = '6289640047789';
+    const DEFAULT_GAS_WEBAPP_URL = '[https://script.google.com/macros/s/AKfycbzMNTEAvdpqvcLxtaJnHf-E0LfiJy0A5P67MEkDCn85ZbKJDPj1jgUGtH82HJoO31g/exec](https://script.google.com/macros/s/AKfycbzMNTEAvdpqvcLxtaJnHf-E0LfiJy0A5P67MEkDCn85ZbKJDPj1jgUGtH82HJoO31g/exec)';
 
-    // Konfigurasi Sinkronisasi Google Form (aktifkan setelah entry.xxxxxxx diisi dari /viewform)
-    const GOOGLE_FORM_CONFIG = {
-      enabled: false,
-      actionUrl: 'https://docs.google.com/forms/d/e/1RT5nYawR1FvgzZLXavSY1QRzrN8GSU0EAaMXbxPbg04/formResponse',
-      entries: {
-        name: 'entry.1000001',
-        phone: 'entry.1000002',
-        province: 'entry.1000003',
-        kabupaten: 'entry.1000004',
-        ig: 'entry.1000005',
-        gear: 'entry.1000006',
-        genre: 'entry.1000007',
-        reason: 'entry.1000008',
-        username: 'entry.1000009'
-      }
-    };
-
-    const provinsiKabupatenMap = {
-      'Aceh': ['Kab. Aceh Barat', 'Kab. Aceh Besar', 'Kab. Aceh Selatan', 'Kab. Aceh Tengah', 'Kab. Aceh Timur', 'Kab. Aceh Utara', 'Kab. Bireuen', 'Kab. Pidie', 'Kota Banda Aceh', 'Kota Langsa', 'Kota Lhokseumawe', 'Kota Sabang'],
-      'Sumatera Utara': ['Kab. Deli Serdang', 'Kab. Karo', 'Kab. Langkat', 'Kab. Mandailing Natal', 'Kab. Serdang Bedagai', 'Kab. Simalungun', 'Kab. Tapanuli Utara', 'Kab. Toba', 'Kota Binjai', 'Kota Medan', 'Kota Pematangsiantar', 'Kota Sibolga', 'Kota Tanjungbalai'],
-      'Sumatera Barat': ['Kab. Agam', 'Kab. Limapuluh Kota', 'Kab. Padang Pariaman', 'Kab. Pasaman Barat', 'Kab. Pesisir Selatan', 'Kab. Solok', 'Kab. Tanah Datar', 'Kota Bukittinggi', 'Kota Padang', 'Kota Padang Panjang', 'Kota Payakumbuh'],
-      'Riau': ['Kab. Bengkalis', 'Kab. Indragiri Hilir', 'Kab. Indragiri Hulu', 'Kab. Kampar', 'Kab. Pelalawan', 'Kab. Rokan Hilir', 'Kab. Rokan Hulu', 'Kab. Siak', 'Kota Dumai', 'Kota Pekanbaru'],
-      'Kepulauan Riau': ['Kab. Bintan', 'Kab. Karimun', 'Kab. Kepulauan Anambas', 'Kab. Lingga', 'Kab. Natuna', 'Kota Batam', 'Kota Tanjungpinang'],
-      'Jambi': ['Kab. Bungo', 'Kab. Kerinci', 'Kab. Merangin', 'Kab. Muaro Jambi', 'Kab. Sarolangun', 'Kab. Tanjung Jabung Barat', 'Kota Jambi', 'Kota Sungai Penuh'],
-      'Sumatera Selatan': ['Kab. Banyuasin', 'Kab. Lahat', 'Kab. Muara Enim', 'Kab. Musi Banyuasin', 'Kab. Ogan Komering Ilir', 'Kab. Ogan Komering Ulu', 'Kota Lubuklinggau', 'Kota Pagar Alam', 'Kota Palembang', 'Kota Prabumulih'],
-      'Bengkulu': ['Kab. Bengkulu Selatan', 'Kab. Bengkulu Tengah', 'Kab. Bengkulu Utara', 'Kab. Kepahiang', 'Kab. Mukomuko', 'Kab. Rejang Lebong', 'Kota Bengkulu'],
-      'Lampung': ['Kab. Lampung Barat', 'Kab. Lampung Selatan', 'Kab. Lampung Tengah', 'Kab. Lampung Timur', 'Kab. Lampung Utara', 'Kab. Pesawaran', 'Kab. Pringsewu', 'Kab. Tanggamus', 'Kota Bandar Lampung', 'Kota Metro'],
-      'Kepulauan Bangka Belitung': ['Kab. Bangka', 'Kab. Bangka Barat', 'Kab. Bangka Selatan', 'Kab. Bangka Tengah', 'Kab. Belitung', 'Kab. Belitung Timur', 'Kota Pangkalpinang'],
-      'DKI Jakarta': ['Kota Jakarta Pusat', 'Kota Jakarta Utara', 'Kota Jakarta Barat', 'Kota Jakarta Selatan', 'Kota Jakarta Timur', 'Kab. Kepulauan Seribu'],
-      'Banten': ['Kab. Lebak', 'Kab. Pandeglang', 'Kab. Serang', 'Kab. Tangerang', 'Kota Cilegon', 'Kota Serang', 'Kota Tangerang', 'Kota Tangerang Selatan'],
-      'Jawa Barat': ['Kab. Bandung', 'Kab. Bandung Barat', 'Kab. Bekasi', 'Kab. Bogor', 'Kab. Ciamis', 'Kab. Cianjur', 'Kab. Cirebon', 'Kab. Garut', 'Kab. Indramayu', 'Kab. Karawang', 'Kab. Kuningan', 'Kab. Majalengka', 'Kab. Pangandaran', 'Kab. Purwakarta', 'Kab. Subang', 'Kab. Sukabumi', 'Kab. Sumedang', 'Kab. Tasikmalaya', 'Kota Bandung', 'Kota Banjar', 'Kota Bekasi', 'Kota Bogor', 'Kota Cimahi', 'Kota Cirebon', 'Kota Depok', 'Kota Sukabumi', 'Kota Tasikmalaya'],
-      'Jawa Tengah': ['Kab. Banjarnegara', 'Kab. Banyumas', 'Kab. Batang', 'Kab. Blora', 'Kab. Boyolali', 'Kab. Brebes', 'Kab. Cilacap', 'Kab. Demak', 'Kab. Grobogan', 'Kab. Jepara', 'Kab. Karanganyar', 'Kab. Kebumen', 'Kab. Kendal', 'Kab. Klaten', 'Kab. Kudus', 'Kab. Magelang', 'Kab. Pati', 'Kab. Pekalongan', 'Kab. Pemalang', 'Kab. Purbalingga', 'Kab. Purworejo', 'Kab. Rembang', 'Kab. Semarang', 'Kab. Sragen', 'Kab. Sukoharjo', 'Kab. Tegal', 'Kab. Temanggung', 'Kab. Wonogiri', 'Kab. Wonosobo', 'Kota Magelang', 'Kota Pekalongan', 'Kota Salatiga', 'Kota Semarang', 'Kota Surakarta', 'Kota Tegal'],
-      'DI Yogyakarta': ['Kab. Bantul', 'Kab. Gunungkidul', 'Kab. Kulon Progo', 'Kab. Sleman', 'Kota Yogyakarta'],
-      'Jawa Timur': ['Kab. Bangkalan', 'Kab. Banyuwangi', 'Kab. Blitar', 'Kab. Bojonegoro', 'Kab. Bondowoso', 'Kab. Gresik', 'Kab. Jember', 'Kab. Jombang', 'Kab. Kediri', 'Kab. Lamongan', 'Kab. Lumajang', 'Kab. Madiun', 'Kab. Magetan', 'Kab. Malang', 'Kab. Mojokerto', 'Kab. Nganjuk', 'Kab. Ngawi', 'Kab. Pacitan', 'Kab. Pamekasan', 'Kab. Pasuruan', 'Kab. Ponorogo', 'Kab. Probolinggo', 'Kab. Sampang', 'Kab. Sidoarjo', 'Kab. Situbondo', 'Kab. Sumenep', 'Kab. Trenggalek', 'Kab. Tuban', 'Kab. Tulungagung', 'Kota Batu', 'Kota Blitar', 'Kota Kediri', 'Kota Madiun', 'Kota Malang', 'Kota Mojokerto', 'Kota Pasuruan', 'Kota Probolinggo', 'Kota Surabaya'],
-      'Bali': ['Kab. Badung', 'Kab. Bangli', 'Kab. Buleleng', 'Kab. Gianyar', 'Kab. Jembrana', 'Kab. Karangasem', 'Kab. Klungkung', 'Kab. Tabanan', 'Kota Denpasar'],
-      'Nusa Tenggara Barat': ['Kab. Bima', 'Kab. Dompu', 'Kab. Lombok Barat', 'Kab. Lombok Tengah', 'Kab. Lombok Timur', 'Kab. Lombok Utara', 'Kab. Sumbawa', 'Kab. Sumbawa Barat', 'Kota Bima', 'Kota Mataram'],
-      'Nusa Tenggara Timur': ['Kab. Belu', 'Kab. Ende', 'Kab. Flores Timur', 'Kab. Kupang', 'Kab. Manggarai', 'Kab. Manggarai Barat', 'Kab. Ngada', 'Kab. Sikka', 'Kab. Sumba Barat', 'Kab. Sumba Timur', 'Kota Kupang'],
-      'Kalimantan Barat': ['Kab. Bengkayang', 'Kab. Kapuas Hulu', 'Kab. Ketapang', 'Kab. Kubu Raya', 'Kab. Landak', 'Kab. Mempawah', 'Kab. Sambas', 'Kab. Sanggau', 'Kab. Sintang', 'Kota Pontianak', 'Kota Singkawang'],
-      'Kalimantan Tengah': ['Kab. Barito Selatan', 'Kab. Barito Utara', 'Kab. Kotawaringin Barat', 'Kab. Kotawaringin Timur', 'Kab. Murung Raya', 'Kab. Pulang Pisau', 'Kab. Seruyan', 'Kota Palangka Raya'],
-      'Kalimantan Selatan': ['Kab. Balangan', 'Kab. Banjar', 'Kab. Barito Kuala', 'Kab. Hulu Sungai Selatan', 'Kab. Hulu Sungai Tengah', 'Kab. Hulu Sungai Utara', 'Kab. Kotabaru', 'Kab. Tabalong', 'Kab. Tanah Bumbu', 'Kab. Tanah Laut', 'Kab. Tapin', 'Kota Banjarbaru', 'Kota Banjarmasin'],
-      'Kalimantan Timur': ['Kab. Berau', 'Kab. Kutai Barat', 'Kab. Kutai Kartanegara', 'Kab. Kutai Timur', 'Kab. Mahakam Ulu', 'Kab. Paser', 'Kab. Penajam Paser Utara', 'Kota Balikpapan', 'Kota Bontang', 'Kota Samarinda'],
-      'Kalimantan Utara': ['Kab. Bulungan', 'Kab. Malinau', 'Kab. Nunukan', 'Kab. Tana Tidung', 'Kota Tarakan'],
-      'Sulawesi Utara': ['Kab. Bolaang Mongondow', 'Kab. Kepulauan Sangihe', 'Kab. Kepulauan Talaud', 'Kab. Minahasa', 'Kab. Minahasa Selatan', 'Kab. Minahasa Utara', 'Kota Bitung', 'Kota Kotamobagu', 'Kota Manado', 'Kota Tomohon'],
-      'Sulawesi Tengah': ['Kab. Banggai', 'Kab. Donggala', 'Kab. Morowali', 'Kab. Parigi Moutong', 'Kab. Poso', 'Kab. Sigi', 'Kab. Toli-Toli', 'Kota Palu'],
-      'Sulawesi Selatan': ['Kab. Bantaeng', 'Kab. Bone', 'Kab. Bulukumba', 'Kab. Gowa', 'Kab. Jeneponto', 'Kab. Luwu', 'Kab. Maros', 'Kab. Pinrang', 'Kab. Sinjai', 'Kab. Tana Toraja', 'Kab. Wajo', 'Kota Makassar', 'Kota Palopo', 'Kota Parepare'],
-      'Sulawesi Tenggara': ['Kab. Bombana', 'Kab. Buton', 'Kab. Kolaka', 'Kab. Konawe', 'Kab. Muna', 'Kab. Wakatobi', 'Kota Baubau', 'Kota Kendari'],
-      'Gorontalo': ['Kab. Boalemo', 'Kab. Bone Bolango', 'Kab. Gorontalo', 'Kab. Gorontalo Utara', 'Kab. Pohuwato', 'Kota Gorontalo'],
-      'Sulawesi Barat': ['Kab. Majene', 'Kab. Mamasa', 'Kab. Mamuju', 'Kab. Mamuju Tengah', 'Kab. Pasangkayu', 'Kab. Polewali Mandar'],
-      'Maluku': ['Kab. Buru', 'Kab. Kepulauan Tanimbar', 'Kab. Maluku Tengah', 'Kab. Maluku Tenggara', 'Kab. Seram Bagian Barat', 'Kota Ambon', 'Kota Tual'],
-      'Maluku Utara': ['Kab. Halmahera Barat', 'Kab. Halmahera Selatan', 'Kab. Halmahera Tengah', 'Kab. Halmahera Utara', 'Kab. Kepulauan Sula', 'Kab. Pulau Morotai', 'Kota Ternate', 'Kota Tidore Kepulauan'],
-      'Papua': ['Kab. Biak Numfor', 'Kab. Jayapura', 'Kab. Kepulauan Yapen', 'Kab. Nabire', 'Kota Jayapura'],
-      'Papua Barat': ['Kab. Fakfak', 'Kab. Kaimana', 'Kab. Manokwari', 'Kab. Teluk Bintuni', 'Kab. Teluk Wondama'],
-      'Papua Barat Daya': ['Kab. Raja Ampat', 'Kab. Sorong', 'Kab. Sorong Selatan', 'Kota Sorong'],
-      'Papua Tengah': ['Kab. Mimika', 'Kab. Nabire', 'Kab. Puncak'],
-      'Papua Pegunungan': ['Kab. Jayawijaya', 'Kab. Lanny Jaya'],
-      'Papua Selatan': ['Kab. Merauke', 'Kab. Asmat']
-    };
-
-    const digitalProducts = [
+    let pendingApplicants = [
       {
-        id: 'PRD-01',
-        title: 'SJC Mono Film Preset Pack',
-        category: 'Preset',
-        badge: 'TERLARIS',
-        price: 75000,
-        memberPrice: 50000,
-        format: 'XMP & DNG (Lightroom / ACR)',
-        desc: '12 profil monokrom kontras seimbang untuk street, dokumenter, dan potret.',
-        img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=640&h=800&q=80'
+        timestamp: '23-Jul-2024',
+        name: 'Denira',
+        wa: '085221332430',
+        email: 'deniraachmad@gmail.com',
+        city: 'Bandung',
+        ig: '[https://www.instagram.com/koakuma.ringo](https://www.instagram.com/koakuma.ringo)',
+        source: 'Instagram',
+        motivation: 'Ingin belajar dan bertumbuh bersama komunitas fotografi.',
+        programReady: 'Ya, saya bersedia',
+        status: 'PENDING'
       },
       {
-        id: 'PRD-02',
-        title: 'Editorial Halftone & Grain Action',
-        category: 'Action PS',
-        badge: 'BARU',
-        price: 65000,
-        memberPrice: 40000,
-        format: 'ATN (Adobe Photoshop)',
-        desc: 'Aksi instan efek cetak majalah, fine grain, dan sharpening presisi.',
-        img: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=640&h=800&q=80'
+        timestamp: '23-Jul-2024',
+        name: 'Alvino',
+        wa: '085876654168',
+        email: 'yaasembarang72@gmail.com',
+        city: 'Semarang',
+        ig: '[https://www.instagram.com/alvino.kind](https://www.instagram.com/alvino.kind)',
+        source: 'Teman',
+        motivation: 'Karna saya ingin belajar dan menjadi fotografer.',
+        programReady: 'Ya, saya bersedia',
+        status: 'PENDING'
       },
       {
-        id: 'PRD-03',
-        title: 'Photo Selection & Culling System',
-        category: 'Sistem Fotografer',
-        badge: 'PRO WORKFLOW',
-        price: 120000,
-        memberPrice: 85000,
-        format: 'HTML / JS + Sheet Template',
-        desc: 'Sistem kurasi foto klien & rekap pilihan lebih rapi tanpa chat berantakan.',
-        img: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=640&h=800&q=80'
+        timestamp: '23-Jul-2024',
+        name: 'Dhian Syara',
+        wa: '+6285765216120',
+        email: 'dhiansyara97@gmail.com',
+        city: 'Kabupaten Bener Meriah, Aceh',
+        ig: '[https://www.instagram.com/imaji_photoo](https://www.instagram.com/imaji_photoo)',
+        source: 'Poster Story IG',
+        motivation: 'Ingin berkembang dan menambah ilmu juga.',
+        programReady: 'Ya, saya bersedia',
+        status: 'PENDING'
       },
       {
-        id: 'PRD-04',
-        title: 'Panduan Storytelling & Komposisi',
-        category: 'E-Book',
-        badge: 'HEMAT',
-        price: 55000,
-        memberPrice: 35000,
-        format: 'PDF (48 Halaman)',
-        desc: 'Ringkasan materi Webinar & Bedah Foto SJC untuk membangun cerita visual.',
-        img: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=640&h=800&q=80'
-      },
-      {
-        id: 'PRD-05',
-        title: 'Warm Editorial Color LUTs',
-        category: 'Preset',
-        badge: 'POPULER',
-        price: 85000,
-        memberPrice: 55000,
-        format: 'XMP & CUBE',
-        desc: 'Tone hangat terkontrol untuk liputan acara, potret outdoor, dan cerita harian.',
-        img: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=640&h=800&q=80'
-      },
-      {
-        id: 'PRD-06',
-        title: 'Client & Booking Tracker Kit',
-        category: 'Sistem Fotografer',
-        badge: 'WORKFLOW',
-        price: 95000,
-        memberPrice: 65000,
-        format: 'Spreadsheet & Dashboard',
-        desc: 'Catat jadwal pemotretan, DP, pelunasan, dan status pengiriman file.',
-        img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=640&h=800&q=80'
+        timestamp: '11/26/2026',
+        name: 'Rajab Hadiansyah',
+        wa: '082360129363',
+        email: 'rajabhadiansyah7@gmail.com',
+        city: 'Kisaran / Kab. Asahan',
+        ig: '[https://www.instagram.com/rajab.hadiansyah](https://www.instagram.com/rajab.hadiansyah)',
+        source: 'Teman',
+        motivation: 'Motivasi saya supaya mendapatkan wawasan lebih luas, pengalaman yang lebih baik, dan bisa meningkatkan kemampuan saya.',
+        programReady: 'Ya, saya bersedia',
+        status: 'PENDING'
       }
     ];
 
-    const jurnalItems = [
-      {
-        img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80',
-        caption: 'Jurnal Bedah Foto: membaca arah cahaya, komposisi ruang negatif, dan emosi dalam satu frame.',
-        tag: 'JURNAL • BEDAH FOTO'
-      },
-      {
-        img: 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=600&q=80',
-        caption: 'Jurnal Setoran Foto: rangkuman karya terpilih member lintas kota dari tema mingguan SJC.',
-        tag: 'JURNAL • SETORAN'
-      },
-      {
-        img: 'https://images.unsplash.com/photo-1554048612-b6a482bc6727?auto=format&fit=crop&w=600&q=80',
-        caption: 'Jurnal Edit Bareng: catatan kalibrasi warna, kurva tone, dan konsistensi hasil akhir.',
-        tag: 'JURNAL • EDIT BARENG'
-      },
-      {
-        img: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=600&q=80',
-        caption: 'Jurnal Webinar & SJC Talk: intisari sesi berbagi bersama praktisi & anggota komunitas.',
-        tag: 'JURNAL • SJC TALK'
-      }
+    let activeMembers = [
+      { id: 'SJC-001', joined: '21-Apr-2025', name: 'Abdul Azis', wa: '082119582137', email: 'abdulazisiyan@gmail.com', city: 'Sumber, Cirebon', ig: '[https://www.instagram.com/flashback._photography](https://www.instagram.com/flashback._photography)', motivation: 'Pengen Belajar tentang Photography', programReady: 'Ya, saya bersedia', status: 'ACTIVE' },
+      { id: 'SJC-002', joined: '11-May-2025', name: 'Jesh Marwi', wa: '085962536124', email: 'jeshmarwi6@gmail.com', city: 'Bangkalan', ig: '[https://www.instagram.com/jesh.marwi](https://www.instagram.com/jesh.marwi)', motivation: 'Untuk menambah wawasan persaudaraan meski dengan smartphone', programReady: 'Ya, saya bersedia', status: 'ACTIVE' },
+      { id: 'SJC-003', joined: '11-May-2025', name: 'Nagara_nata', wa: '085806900049', email: 'nata02jmb14@gmail.com', city: 'Jombang', ig: '[https://www.instagram.com/nata_nagara10](https://www.instagram.com/nata_nagara10)', motivation: 'Karna ingin menjadi freelance fotografer wedding', programReady: 'Ya, saya bersedia', status: 'ACTIVE' },
+      { id: 'SJC-004', joined: '11-May-2025', name: 'Fariz Dwi', wa: '083893379756', email: 'farizdwijanuardi@gmail.com', city: 'Samarinda', ig: '[https://www.instagram.com/farizdije](https://www.instagram.com/farizdije)', motivation: 'Ingin memperbanyak teman sehobi sefrekuensi tentang pandangan kamera', programReady: 'Ya, saya bersedia', status: 'ACTIVE' },
+      { id: 'SJC-005', joined: '15-May-2025', name: 'Rizki Agustin Fauziah', wa: '081299344645', email: 'mike.mikey2806@gmail.com', city: 'Kota Tangerang', ig: '[https://www.instagram.com/kyy_rizky28](https://www.instagram.com/kyy_rizky28)', motivation: 'Saya ingin belajar lebih dalam terkait fotografi', programReady: 'Ya, saya bersedia', status: 'ACTIVE' },
+      { id: 'SJC-082', joined: '14-Mar-2026', name: 'Satria Nur Alamsyah', wa: '083863808031', email: 'satrianuralamsyah13@gmail.com', city: 'Bogor', ig: '[https://www.instagram.com/satria_syah18](https://www.instagram.com/satria_syah18)', motivation: 'Menambah relasi dan mencari partner sesama fotografer', programReady: 'Tidak, karena saya punya kesibukan lain', status: 'ACTIVE' }
     ];
 
-    let members = [
-      { id: 'SJC-001', name: 'Raka Pratama', city: 'Jakarta', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-014', name: 'Nadia Kusuma', city: 'Bandung', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-027', name: 'Hendra Saputra', city: 'Bogor', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-042', name: 'Bima Wijaya', city: 'Surabaya', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-058', name: 'Ayu Lestari', city: 'Yogyakarta', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-064', name: 'Reza Mahendra', city: 'Depok', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-073', name: 'Fajar Ramadhan', city: 'Makassar', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-081', name: 'Tari Wulandari', city: 'Semarang', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-089', name: 'Arya Putra', city: 'Jakarta', status: 'ACTIVE', pin: '123456' },
-      { id: 'SJC-095', name: 'Galih Permana', city: 'Malang', status: 'ACTIVE', pin: '123456' }
+    let adminTeam = [
+      { id: 'ADM-01', joined: '23-Jul-2024', name: 'Rohman', wa: '089640047789', email: 'surohman80@gmail.com', city: 'Jakarta Timur, DKI Jakarta', ig: '[https://www.instagram.com/rohman_1122](https://www.instagram.com/rohman_1122)', role: 'Founder & Lead Admin' },
+      { id: 'ADM-02', joined: '23-Jul-2024', name: 'Amirah Athifah Effendi', wa: '089512394909', email: 'amirahathifah25@gmail.com', city: 'Bogor, Jawa Barat', ig: '[https://www.instagram.com/phonegrapher_zte94](https://www.instagram.com/phonegrapher_zte94)', role: 'Admin SJC' },
+      { id: 'ADM-03', joined: '19-Apr-2025', name: 'Yassar abiyyu', wa: '085797701529', email: 'yassarabiyyu01@gmail.com', city: 'Kuningan, Jawa Barat', ig: '[https://www.instagram.com/cerita.inframe](https://www.instagram.com/cerita.inframe)', role: 'Admin SJC' },
+      { id: 'ADM-04', joined: '18-May-2025', name: 'Rowi', wa: '085158839317', email: 'rdn312@gmail.com', city: 'Tasikmalaya, Jawa Barat', ig: '[https://www.instagram.com/ar.rowi](https://www.instagram.com/ar.rowi)_', role: 'Admin SJC' },
+      { id: 'ADM-05', joined: '24-Apr-2025', name: 'Elia Putra Wicaksono', wa: '082184499526', email: 'eliaputra.w@gmail.com', city: 'Semarang, Jawa Tengah', ig: '[https://www.instagram.com/ptra_designn](https://www.instagram.com/ptra_designn)', role: 'Admin SJC' },
+      { id: 'ADM-06', joined: '24-Apr-2025', name: 'Budi', wa: '085313940968', email: '-', city: 'Bandung, Jawa Barat', ig: '[https://www.instagram.com/budismile_photograph](https://www.instagram.com/budismile_photograph)', role: 'Admin SJC' }
     ];
 
-    let loggedInMember = null;
-    let selectedStoreCat = 'ALL';
-    let cart = [];
-    let memberSlidePage = 0;
-    let currentFormStep = 0;
+    let storeCatalog = [
+      { id: 'PRD-01', title: 'SJC Mono Film Preset Pack', category: 'Preset', price: 75000, memberPrice: 50000, format: 'XMP & DNG' },
+      { id: 'PRD-02', title: 'Editorial Halftone & Grain Action', category: 'Action PS', price: 65000, memberPrice: 40000, format: 'ATN' },
+      { id: 'PRD-03', title: 'Photo Selection & Culling System', category: 'Sistem Fotografer', price: 120000, memberPrice: 85000, format: 'HTML / JS' },
+      { id: 'PRD-04', title: 'Panduan Storytelling & Komposisi', category: 'E-Book', price: 55000, memberPrice: 35000, format: 'PDF' }
+    ];
 
-    function toggleMobileDrawer(forceState = null) {
-      const drawer = document.getElementById('mobileDrawer');
-      const btn = document.getElementById('mobileMenuToggleBtn');
-      const nextOpen = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('open');
-      drawer.classList.toggle('open', nextOpen);
-      btn.setAttribute('aria-expanded', String(nextOpen));
+    let currentDbTab = 'PENDING';
+    let currentAdminUser = 'Rohman';
+
+    function getGasUrl() {
+      const inputEl = document.getElementById('gasWebAppUrlInput');
+      return (inputEl && inputEl.value.trim()) || localStorage.getItem('sjc_gas_webapp_url') || DEFAULT_GAS_WEBAPP_URL;
     }
 
-    function mobileNavAction(fn, mobileBtnId) {
-      document.querySelectorAll('.mobile-drawer-btn').forEach(b => b.classList.remove('active'));
-      const mBtn = document.getElementById(mobileBtnId);
-      if (mBtn) mBtn.classList.add('active');
-      fn();
-      toggleMobileDrawer(false);
-    }
-
-    function setActiveNavButton(btnId) {
-      if (!btnId) return;
-      document.querySelectorAll('#mainNavStrip .nav-pill').forEach(btn => {
-        btn.classList.toggle('active', btn.id === btnId);
-      });
-      const storeBtn = document.getElementById('headerStoreBtn');
-      if (storeBtn) {
-        storeBtn.classList.toggle('active', btnId === 'headerStoreBtn');
+    async function postToGas(payload) {
+      const url = getGasUrl();
+      if (!url) return null;
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        return await res.json();
+      } catch (err) {
+        return null;
       }
-    }
-
-    function formatRupiah(num) {
-      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
-    }
-
-    function getEffectivePrice(product) {
-      return loggedInMember ? product.memberPrice : product.price;
     }
 
     function showToast(msg) {
@@ -2332,611 +1134,520 @@
 
     function openModal(id) {
       document.getElementById(id).classList.add('open');
-      if (id === 'memberModal' && loggedInMember) renderMemberModalCard();
-      if (id === 'cartModal') renderCart();
     }
 
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
     }
 
-    function openLoginOrMemberModal() {
-      if (loggedInMember) {
-        openModal('memberModal');
-      } else {
-        openModal('loginModal');
-      }
+    function toggleMobileDrawer(forceState = null) {
+      const drawer = document.getElementById('mobileDrawer');
+      const next = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('open');
+      drawer.classList.toggle('open', next);
     }
 
-    function handleMemberLogin(e) {
-      e.preventDefault();
-      const raw = document.getElementById('loginIdInput').value.trim().toUpperCase();
-      const pass = document.getElementById('loginPassInput').value.trim();
-
-      const digits = raw.replace(/\D/g, '');
-      const normalizedId = digits ? 'SJC-' + String(Number(digits)).padStart(3, '0') : raw;
-
-      const found = members.find(m => m.id === normalizedId || m.name.toUpperCase() === raw);
-      if (!found) {
-        showToast('ID Member tidak ditemukan. Coba SJC-089 atau SJC-001');
-        return;
-      }
-      if (pass.length < 4) {
-        showToast('PIN/Password tidak valid');
-        return;
-      }
-
-      loggedInMember = { ...found };
-      syncLoginUIState();
-      closeModal('loginModal');
-      showToast(`Login berhasil! Harga Member aktif untuk ${found.name} (${found.id})`);
-      e.target.reset();
+    function mobileNavClick(panelId, desktopBtnId, mobileBtnId) {
+      document.querySelectorAll('.mobile-drawer-btn').forEach(b => b.classList.remove('active'));
+      const mBtn = document.getElementById(mobileBtnId);
+      if (mBtn) mBtn.classList.add('active');
+      switchAdminSection(panelId, desktopBtnId);
+      toggleMobileDrawer(false);
     }
 
-    function handleLogout() {
-      loggedInMember = null;
-      syncLoginUIState();
-      closeModal('memberModal');
-      showToast('Logout berhasil. Kembali ke Harga Normal.');
-    }
-
-    function syncLoginUIState() {
-      const btn = document.getElementById('headerLoginBtn');
-      const label = document.getElementById('headerLoginLabel');
-      const storeBanner = document.getElementById('storePricingModeBanner');
-
-      if (loggedInMember) {
-        btn.classList.add('logged-in');
-        label.textContent = loggedInMember.id;
-        storeBanner.textContent = `Status Harga: Harga Member Aktif (${loggedInMember.name} • ${loggedInMember.id})`;
-      } else {
-        btn.classList.remove('logged-in');
-        label.textContent = 'Login';
-        storeBanner.textContent = 'Status Harga: Harga Normal (Login untuk Harga Member)';
-      }
-
-      renderHomeFeatured();
-      renderStoreProducts();
-      renderCart();
-    }
-
-    function renderMemberModalCard() {
-      if (!loggedInMember) return;
-      document.getElementById('modalMemberName').textContent = loggedInMember.name;
-      document.getElementById('modalMemberId').textContent = loggedInMember.id;
-      document.getElementById('modalMemberCity').textContent = `Domisili: ${loggedInMember.city}`;
-      document.getElementById('modalVerifyUrl').textContent = `Verify: https://satujepret.id/verify?id=${loggedInMember.id}`;
-
-      const payload = `https://satujepret.id/verify?id=${loggedInMember.id}&name=${encodeURIComponent(loggedInMember.name)}&status=ACTIVE`;
-      const qrEl = document.getElementById('modalQrCanvas');
-      qrEl.innerHTML = '';
-      if (typeof QRCode !== 'undefined') {
-        new QRCode(qrEl, { text: payload, width: 108, height: 108, colorDark: '#0a0a0a', colorLight: '#ffffff' });
-      }
-    }
-
-    function switchView(viewName, btnId = null) {
-      const homeView = document.getElementById('homeView');
-      const storeView = document.getElementById('storeView');
-
-      if (viewName === 'store') {
-        homeView.style.display = 'none';
-        storeView.style.display = 'block';
-        setActiveNavButton(btnId || 'headerStoreBtn');
-        renderStoreProducts();
-      } else {
-        storeView.style.display = 'none';
-        homeView.style.display = 'block';
-        setActiveNavButton(btnId || 'navHomeBtn');
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      triggerRevealCheck();
-    }
-
-    function goHomeAndScroll(sectionId, btnId = null) {
-      const storeView = document.getElementById('storeView');
-      if (btnId) setActiveNavButton(btnId);
-
-      if (storeView.style.display !== 'none') {
-        storeView.style.display = 'none';
-        document.getElementById('homeView').style.display = 'block';
-        setTimeout(() => scrollToSection(sectionId, btnId), 120);
-      } else {
-        scrollToSection(sectionId, btnId);
-      }
-    }
-
-    function scrollToSection(sectionId, btnId = null) {
-      if (btnId) setActiveNavButton(btnId);
-      const el = document.getElementById(sectionId);
-      if (!el) return;
-      const headerHeight = document.querySelector('.main-header')?.offsetHeight || 64;
-      const topPos = el.getBoundingClientRect().top + window.scrollY - headerHeight - 8;
-      window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
-      triggerRevealCheck();
-    }
-
-    function showProgramInfo(title, desc) {
-      showToast(`${title}: ${desc}`);
-    }
-
-    function productCardHTML(p) {
-      const activePrice = getEffectivePrice(p);
-      const priceNote = loggedInMember
-        ? `Harga Member (Normal ${formatRupiah(p.price)})`
-        : `Harga Normal (Member: ${formatRupiah(p.memberPrice)})`;
-
-      return `
-        <article class="product-card">
-          <div class="product-img-wrap">
-            <img src="${p.img}" alt="${p.title}" loading="lazy" />
-            <span class="badge-top">${p.badge}</span>
-          </div>
-          <div class="product-body">
-            <div class="product-cat">${p.category} • ${p.format}</div>
-            <h3 class="product-title">${p.title}</h3>
-            <p class="product-meta">${p.desc}</p>
-            <div class="product-price-row">
-              <div>
-                <span class="price-main tabular-nums">${formatRupiah(activePrice)}</span>
-                <span class="price-sub-note tabular-nums">${priceNote}</span>
-              </div>
-              <button type="button" class="btn-add-cart-icon" onclick="addToCart('${p.id}')" title="Tambah ke Keranjang" aria-label="Tambah ke Keranjang">
-                <span>+</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-              </button>
-            </div>
-          </div>
-        </article>
-      `;
-    }
-
-    function renderHomeFeatured() {
-      const wrap = document.getElementById('homeFeaturedProducts');
-      wrap.innerHTML = digitalProducts.slice(0, 4).map(productCardHTML).join('');
-      triggerRevealCheck();
-    }
-
-    function setStoreCategory(cat, btnEl) {
-      selectedStoreCat = cat;
-      document.querySelectorAll('#storeFilterBar .filter-chip').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      renderStoreProducts();
-    }
-
-    function renderStoreProducts(customQuery = '') {
-      const q = (customQuery || '').trim().toLowerCase();
-      const filtered = digitalProducts.filter(p => {
-        const matchCat = selectedStoreCat === 'ALL' || p.category === selectedStoreCat;
-        const matchText = !q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
-        return matchCat && matchText;
+    function switchAdminSection(panelId, navBtnId) {
+      ['members-panel', 'event-panel', 'store-panel', 'sync-panel'].forEach(pid => {
+        document.getElementById(pid).style.display = pid === panelId ? 'block' : 'none';
       });
-      const grid = document.getElementById('storeProductGrid');
-      grid.innerHTML = filtered.length
-        ? filtered.map(productCardHTML).join('')
-        : '<p style="color:#525252; grid-column:1/-1;">Produk tidak ditemukan.</p>';
+      document.querySelectorAll('#adminDesktopNav .nav-pill').forEach(b => {
+        b.classList.toggle('active', b.id === navBtnId);
+      });
+      if (panelId === 'store-panel') renderAdminStoreList();
     }
 
-    function addToCart(id) {
-      const prod = digitalProducts.find(item => item.id === id);
-      if (!prod) return;
-      const existing = cart.find(c => c.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ id: prod.id, qty: 1 });
-      updateCartBadge();
-      showToast(`"${prod.title}" masuk ke keranjang`);
+    function normalizeWaNumber(raw) {
+      let digits = String(raw || '').replace(/\D/g, '');
+      if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+      if (!digits.startsWith('62') && digits.length > 5) digits = '62' + digits;
+      return digits;
     }
 
-    function updateCartBadge() {
-      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
-      document.getElementById('cartCountBadge').textContent = totalQty;
+    function formatIgHandle(ig) {
+      if (!ig) return '-';
+      const clean = ig.split('?')[0].replace(/\/$/, '');
+      const parts = clean.split('/');
+      const last = parts[parts.length - 1];
+      return last ? '@' + last.replace(/^@/, '') : ig;
     }
 
-    function renderCart() {
-      const wrap = document.getElementById('cartItemsContainer');
-      const totalEl = document.getElementById('cartTotalText');
-      const tierNote = document.getElementById('cartPriceTierNote');
-      tierNote.textContent = loggedInMember ? `Total (Harga Member • ${loggedInMember.id})` : 'Total (Harga Normal)';
+    function getNextMemberId() {
+      let maxNum = 0;
+      activeMembers.forEach(m => {
+        const n = Number(String(m.id || '').replace(/\D/g, ''));
+        if (n > maxNum) maxNum = n;
+      });
+      return 'SJC-' + String(maxNum + 1).padStart(3, '0');
+    }
 
-      if (!cart.length) {
-        wrap.innerHTML = '<p style="font-size:13px; color:#a3a3a3;">Keranjang masih kosong.</p>';
-        totalEl.textContent = formatRupiah(0);
-        return;
-      }
+    function updateKpis() {
+      document.getElementById('kpiPendingCount').textContent = pendingApplicants.length;
+      document.getElementById('kpiActiveCount').textContent = activeMembers.length;
+      document.getElementById('kpiAdminCount').textContent = adminTeam.length;
 
-      let grandTotal = 0;
-      wrap.innerHTML = cart.map(item => {
-        const prod = digitalProducts.find(p => p.id === item.id);
-        if (!prod) return '';
-        const unitPrice = getEffectivePrice(prod);
-        const sub = unitPrice * item.qty;
-        grandTotal += sub;
-        return `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #222222; gap:10px;">
-            <div>
-              <div style="font-size:13.5px; font-weight:700;">${prod.title}</div>
-              <div style="font-size:12px; color:#a3a3a3;" class="tabular-nums">${item.qty} × ${formatRupiah(unitPrice)}</div>
-            </div>
-            <strong class="tabular-nums" style="font-size:13.5px;">${formatRupiah(sub)}</strong>
-          </div>
+      const cities = new Set(activeMembers.map(m => m.city.split(',')[0].trim().toLowerCase()).filter(Boolean));
+      document.getElementById('kpiCityCount').textContent = cities.size;
+
+      document.getElementById('badgeTabPending').textContent = pendingApplicants.length;
+      document.getElementById('badgeTabActive').textContent = activeMembers.length;
+      document.getElementById('badgeTabAdmin').textContent = adminTeam.length;
+    }
+
+    function setDatabaseTab(tabName) {
+      currentDbTab = tabName;
+      document.getElementById('tabPendingBtn').classList.toggle('active', tabName === 'PENDING');
+      document.getElementById('tabActiveBtn').classList.toggle('active', tabName === 'ACTIVE');
+      document.getElementById('tabAdminBtn').classList.toggle('active', tabName === 'ADMIN');
+      renderAdminTable();
+    }
+
+    function renderAdminTable() {
+      const q = document.getElementById('adminSearchInput').value.trim().toLowerCase();
+      const progFilter = document.getElementById('adminProgramFilter').value;
+      const thead = document.getElementById('adminTableHead');
+      const tbody = document.getElementById('adminTableBody');
+
+      if (currentDbTab === 'PENDING') {
+        thead.innerHTML = `
+          <tr>
+            <th>Tgl Daftar</th>
+            <th>Nama & Kontak</th>
+            <th>Asal Kota / Kab</th>
+            <th>Instagram</th>
+            <th>Program & Motivasi</th>
+            <th>Status</th>
+            <th>Aksi Seleksi</th>
+          </tr>
         `;
-      }).join('');
 
-      totalEl.textContent = formatRupiah(grandTotal);
-    }
+        const rows = pendingApplicants.filter(item => {
+          const matchQ = !q || item.name.toLowerCase().includes(q) || item.city.toLowerCase().includes(q) || item.wa.includes(q);
+          const matchProg = progFilter === 'ALL' || (item.programReady || '').toLowerCase().startsWith(progFilter.toLowerCase());
+          return matchQ && matchProg;
+        });
 
-    function clearCart() {
-      cart = [];
-      updateCartBadge();
-      renderCart();
-      showToast('Keranjang dikosongkan');
-    }
-
-    function checkoutCartWhatsApp() {
-      if (!cart.length) {
-        showToast('Pilih minimal 1 produk dulu');
-        return;
+        tbody.innerHTML = rows.length ? rows.map((p, idx) => `
+          <tr>
+            <td class="tabular-nums" style="white-space:nowrap;">${p.timestamp}</td>
+            <td>
+              <strong>${p.name}</strong><br/>
+              <span class="tabular-nums" style="font-size:12px; color:#525252;">${p.wa}</span>
+            </td>
+            <td>${p.city}</td>
+            <td><a href="${p.ig}" target="_blank" rel="noopener" style="color:#0a0a0a; font-weight:700;">${formatIgHandle(p.ig)}</a></td>
+            <td style="max-width:260px;">
+              <div style="font-size:11.5px; font-weight:700;">${p.programReady || '-'}</div>
+              <div style="font-size:12px; color:#525252;">${p.motivation}</div>
+            </td>
+            <td><span class="badge-status badge-pending">PENDING</span></td>
+            <td>
+              <div class="row-actions">
+                <button type="button" class="btn-xs btn-xs-outline" onclick="sendChallengeWa(${idx})">Tantangan WA</button>
+                <button type="button" class="btn-xs btn-xs-dark" onclick="approveApplicant(${idx})">ACC → SJC</button>
+                <button type="button" class="btn-xs btn-xs-outline" onclick="rejectApplicant(${idx})">Hapus</button>
+              </div>
+            </td>
+          </tr>
+        `).join('') : '<tr><td colspan="7" style="text-align:center; padding:24px; color:#737373;">Tidak ada pendaftar pada filter ini.</td></tr>';
       }
-      let total = 0;
-      const lines = cart.map(item => {
-        const prod = digitalProducts.find(p => p.id === item.id);
-        const unitPrice = getEffectivePrice(prod);
-        total += unitPrice * item.qty;
-        return `• ${prod.title} (${item.qty}x) = ${formatRupiah(unitPrice * item.qty)}`;
-      }).join('\n');
 
-      const buyerLabel = loggedInMember
-        ? `${loggedInMember.name} (${loggedInMember.id} - Harga Member)`
-        : 'Umum / Non-Member (Harga Normal)';
+      if (currentDbTab === 'ACTIVE') {
+        thead.innerHTML = `
+          <tr>
+            <th>ID Permanen</th>
+            <th>Nama Anggota</th>
+            <th>Asal Kota / Kab</th>
+            <th>No. WA</th>
+            <th>Instagram</th>
+            <th>Status QR</th>
+            <th>Aksi</th>
+          </tr>
+        `;
 
+        const rows = activeMembers.filter(m => {
+          const matchQ = !q || m.id.toLowerCase().includes(q) || m.name.toLowerCase().includes(q) || m.city.toLowerCase().includes(q) || m.wa.includes(q);
+          const matchProg = progFilter === 'ALL' || (m.programReady || '').toLowerCase().startsWith(progFilter.toLowerCase());
+          return matchQ && matchProg;
+        });
+
+        tbody.innerHTML = rows.length ? rows.map((m) => `
+          <tr>
+            <td class="tabular-nums"><strong>${m.id}</strong></td>
+            <td>
+              <strong>${m.name}</strong><br/>
+              <span style="font-size:11.5px; color:#737373;" class="tabular-nums">Gabung: ${m.joined}</span>
+            </td>
+            <td>${m.city}</td>
+            <td class="tabular-nums">${m.wa}</td>
+            <td><a href="${m.ig}" target="_blank" rel="noopener" style="color:#0a0a0a; font-weight:700;">${formatIgHandle(m.ig)}</a></td>
+            <td>
+              <span class="badge-status ${m.status === 'ACTIVE' ? 'badge-active' : 'badge-nonaktif'}">${m.status}</span>
+            </td>
+            <td>
+              <div class="row-actions">
+                <button type="button" class="btn-xs btn-xs-dark" onclick="inspectMemberQr('${m.id}')">QR ID</button>
+                <button type="button" class="btn-xs btn-xs-outline" onclick="toggleMemberActiveStatus('${m.id}')">
+                  ${m.status === 'ACTIVE' ? 'Non-Aktifkan' : 'Aktifkan'}
+                </button>
+              </div>
+            </td>
+          </tr>
+        `).join('') : '<tr><td colspan="7" style="text-align:center; padding:24px; color:#737373;">Data anggota tidak ditemukan.</td></tr>';
+      }
+
+      if (currentDbTab === 'ADMIN') {
+        thead.innerHTML = `
+          <tr>
+            <th>Kode</th>
+            <th>Nama Pengurus</th>
+            <th>Domisili</th>
+            <th>No. WA</th>
+            <th>Instagram</th>
+            <th>Peran</th>
+          </tr>
+        `;
+
+        const rows = adminTeam.filter(a => !q || a.name.toLowerCase().includes(q) || a.city.toLowerCase().includes(q));
+        tbody.innerHTML = rows.map(a => `
+          <tr>
+            <td class="tabular-nums"><strong>${a.id}</strong></td>
+            <td><strong>${a.name}</strong></td>
+            <td>${a.city}</td>
+            <td class="tabular-nums">${a.wa}</td>
+            <td><a href="${a.ig}" target="_blank" rel="noopener" style="color:#0a0a0a; font-weight:700;">${formatIgHandle(a.ig)}</a></td>
+            <td><span class="badge-status badge-active">${a.role}</span></td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function sendChallengeWa(index) {
+      const p = pendingApplicants[index];
+      if (!p) return;
+      const phone = normalizeWaNumber(p.wa);
       const msg = [
-        'Halo Admin SJC,',
-        'Saya ingin order produk digital:',
-        `Pembeli: ${buyerLabel}`,
+        `Halo *${p.name}*, salam jepret dari Admin *Satu Jepret Community*!`,
         '',
-        lines,
+        'Terima kasih sudah mengisi form pendaftaran anggota baru. Sebelum akun diaktifkan dan masuk grup utama, silakan selesaikan *Tantangan Seleksi* berikut:',
+        '1. Kirimkan 1 foto terbaik karya kamu sendiri (boleh pakai kamera maupun HP).',
+        '2. Tuliskan cerita singkat di balik foto tersebut (2–3 kalimat).',
         '',
-        `Total: ${formatRupiah(total)}`
+        'Ditunggu karyanya di chat ini ya!'
       ].join('\n');
-
-      window.open(`https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+      window.open(`[https://wa.me/$](https://wa.me/$){phone}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    function openWhatsAppAdmin(text) {
-      window.open(`https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+    async function approveApplicant(index) {
+      const p = pendingApplicants[index];
+      if (!p) return;
+      const newId = getNextMemberId();
+      const approved = {
+        id: newId,
+        joined: p.timestamp || new Date().toLocaleDateString('id-ID'),
+        name: p.name,
+        wa: p.wa,
+        email: p.email,
+        city: p.city,
+        ig: p.ig,
+        source: p.source || 'Seleksi SJC',
+        motivation: p.motivation,
+        programReady: p.programReady,
+        status: 'ACTIVE'
+      };
+      activeMembers.unshift(approved);
+      pendingApplicants.splice(index, 1);
+      updateKpis();
+      renderAdminTable();
+      showToast(`${approved.name} resmi di-ACC dengan ID ${newId}`);
+
+      await postToGas({
+        action: 'approve_member',
+        ...approved,
+        rowIndex: p.rowIndex
+      });
     }
 
-    function handleEventRegistrationSubmit(e) {
+    async function rejectApplicant(index) {
+      const p = pendingApplicants[index];
+      if (!p) return;
+      pendingApplicants.splice(index, 1);
+      updateKpis();
+      renderAdminTable();
+      showToast(`Antrean ${p.name} dihapus`);
+
+      await postToGas({
+        action: 'reject_pending',
+        rowIndex: p.rowIndex
+      });
+    }
+
+    async function toggleMemberActiveStatus(memberId) {
+      const m = activeMembers.find(item => item.id === memberId);
+      if (!m) return;
+      m.status = m.status === 'ACTIVE' ? 'NON-AKTIF' : 'ACTIVE';
+      renderAdminTable();
+      showToast(`Status ${m.id} diubah menjadi ${m.status}`);
+
+      await postToGas({
+        action: 'toggle_status',
+        id: memberId,
+        status: m.status
+      });
+    }
+
+    function inspectMemberQr(memberId) {
+      const m = activeMembers.find(item => item.id === memberId);
+      if (!m) return;
+      const body = document.getElementById('detailMemberBody');
+      body.innerHTML = `
+        <div style="background:#181818; border:1px solid #2e2e2e; border-radius:8px; padding:16px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-bottom:14px;">
+          <div id="adminQrBox" style="background:#ffffff; padding:8px; border-radius:6px;"></div>
+          <div>
+            <span class="badge-status ${m.status === 'ACTIVE' ? 'badge-active' : 'badge-nonaktif'}" style="margin-bottom:6px; border:1px solid #fff;">${m.status}</span>
+            <h4 style="font-size:17px; font-weight:800;">${m.name}</h4>
+            <p class="tabular-nums" style="font-size:13px; color:#cccccc;">ID Permanen: <strong>${m.id}</strong></p>
+            <p style="font-size:12.5px; color:#a3a3a3;">${m.city}</p>
+            <p class="tabular-nums" style="font-size:12px; color:#a3a3a3;">WA: ${m.wa}</p>
+          </div>
+        </div>
+        <p style="font-size:12px; color:#a3a3a3;">Motivasi: "${m.motivation || '-'}"</p>
+      `;
+      openModal('detailMemberModal');
+      const qrBox = document.getElementById('adminQrBox');
+      if (typeof QRCode !== 'undefined' && qrBox) {
+        new QRCode(qrBox, {
+          text: `[https://satujepret.id/verify?id=$](https://satujepret.id/verify?id=$){m.id}&status=${m.status}`,
+          width: 104,
+          height: 104,
+          colorDark: '#0a0a0a',
+          colorLight: '#ffffff'
+        });
+      }
+    }
+
+    async function handleManualAddMember(e) {
       e.preventDefault();
-      const name = document.getElementById('evtName').value.trim();
-      const memberId = document.getElementById('evtMemberId').value.trim() || 'Umum / Non-Member';
-      const city = document.getElementById('evtCity').value.trim();
-      const phone = document.getElementById('evtPhone').value.trim();
-      const note = document.getElementById('evtNote').value.trim() || '-';
+      const name = document.getElementById('addName').value.trim();
+      const wa = document.getElementById('addWa').value.trim();
+      const email = document.getElementById('addEmail').value.trim() || '-';
+      const city = document.getElementById('addCity').value.trim();
+      const igRaw = document.getElementById('addIg').value.trim();
+      const ig = igRaw.startsWith('http') ? igRaw : `[https://www.instagram.com/$](https://www.instagram.com/$){igRaw.replace(/^@/, '')}`;
+      const status = document.getElementById('addStatus').value;
 
-      const msg = [
-        'Halo Admin SJC, saya mendaftar event komunitas:',
-        '',
-        '• Event        : SJC Talk & Bedah Foto: Storytelling Cahaya Alami',
-        '• Jadwal       : Sabtu, 19 Desember 2026 • 19.30 WIB',
-        `• Nama Peserta : ${name}`,
-        `• ID Member    : ${memberId}`,
-        `• Domisili     : ${city}`,
-        `• No. WhatsApp : ${phone}`,
-        `• Catatan      : ${note}`
-      ].join('\n');
+      if (status === 'ACTIVE') {
+        const newId = getNextMemberId();
+        const item = {
+          id: newId,
+          joined: new Date().toLocaleDateString('id-ID'),
+          name,
+          wa,
+          email,
+          city,
+          ig,
+          source: 'Admin Input',
+          motivation: 'Input manual oleh Admin SJC',
+          programReady: 'Ya, saya bersedia',
+          status: 'ACTIVE'
+        };
+        activeMembers.unshift(item);
+        showToast(`${name} ditambahkan sebagai ${newId}`);
+        await postToGas({ action: 'approve_member', ...item });
+      } else {
+        const item = {
+          timestamp: new Date().toLocaleDateString('id-ID'),
+          name,
+          wa,
+          email,
+          city,
+          ig,
+          source: 'Admin Input',
+          motivation: 'Input manual antrean seleksi',
+          programReady: 'Ya, saya bersedia',
+          status: 'PENDING'
+        };
+        pendingApplicants.unshift(item);
+        showToast(`${name} masuk ke antrean PENDING`);
+        await postToGas({ action: 'register_pending', ...item });
+      }
 
-      closeModal('eventRegModal');
-      showToast('Pendaftaran event dikirim ke WhatsApp Admin');
-      openWhatsAppAdmin(msg);
+      updateKpis();
+      renderAdminTable();
+      closeModal('addMemberModal');
       e.target.reset();
     }
 
-    function renderJurnalGrid() {
-      const grid = document.getElementById('jurnalFeedGrid');
-      if (!grid) return;
-      grid.innerHTML = jurnalItems.map(post => `
-        <a class="ig-card" href="https://www.instagram.com/satujepretcommunity/" target="_blank" rel="noopener">
-          <div class="ig-thumb">
-            <img src="${post.img}" alt="${post.tag}" loading="lazy" />
-            <span class="badge-top">${post.tag}</span>
+    function saveEventConfig(e) {
+      e.preventDefault();
+      const title = document.getElementById('cfgEventTitle').value.trim();
+      const schedule = document.getElementById('cfgEventSchedule').value.trim();
+      const poster = document.getElementById('cfgEventPoster').value.trim();
+      const desc = document.getElementById('cfgEventDesc').value.trim();
+
+      document.getElementById('previewEventTitleText').textContent = title;
+      document.getElementById('previewEventScheduleText').textContent = schedule;
+      document.getElementById('previewEventDescText').textContent = desc;
+      document.getElementById('previewEventPosterImg').src = poster;
+      showToast('Konfigurasi event diperbarui');
+    }
+
+    function renderAdminStoreList() {
+      const wrap = document.getElementById('adminStoreList');
+      wrap.innerHTML = storeCatalog.map((p, i) => `
+        <div style="border:1px solid #e5e5e5; border-radius:8px; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#737373; text-transform:uppercase;">${p.category} • ${p.format}</div>
+            <strong style="font-size:14px;">${p.title}</strong>
+            <div class="tabular-nums" style="font-size:12px; color:#404040;">
+              Normal: Rp ${Number(p.price).toLocaleString('id-ID')} • Member: Rp ${Number(p.memberPrice).toLocaleString('id-ID')}
+            </div>
           </div>
-          <div class="ig-caption">${post.caption}</div>
-          <div class="ig-meta">
-            <span>@satujepretcommunity</span>
-            <span>Baca Jurnal →</span>
-          </div>
-        </a>
+          <button type="button" class="btn-xs btn-xs-outline" onclick="removeStoreProduct(${i})">Hapus</button>
+        </div>
       `).join('');
     }
 
-    /* Filter Domisili: 6 di Web, 4 di HP + Slider Halus (Tanpa Nama Device) */
-    function getMemberPageSize() {
-      return window.innerWidth <= 640 ? 4 : 6;
-    }
-
-    function getFilteredMembers() {
-      const city = document.getElementById('cityFilterSelect').value;
-      const q = document.getElementById('memberSearchInput').value.trim().toLowerCase();
-      return members.filter(m => {
-        const matchCity = city === 'ALL' || m.city.toLowerCase().includes(city.toLowerCase());
-        const matchQ = !q || m.name.toLowerCase().includes(q) || m.id.toLowerCase().includes(q) || m.city.toLowerCase().includes(q);
-        return matchCity && matchQ;
-      });
-    }
-
-    function resetMemberPageAndRender() {
-      memberSlidePage = 0;
-      renderMembers();
-    }
-
-    function changeMemberSlide(delta) {
-      const list = getFilteredMembers();
-      const pageSize = getMemberPageSize();
-      const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
-      const next = memberSlidePage + delta;
-      if (next < 0 || next >= totalPages) return;
-
-      const stage = document.getElementById('memberSliderStage');
-      stage.classList.add('sliding');
-      setTimeout(() => {
-        memberSlidePage = next;
-        renderMembers();
-        stage.classList.remove('sliding');
-      }, 190);
-    }
-
-    function renderMembers() {
-      const list = getFilteredMembers();
-      const pageSize = getMemberPageSize();
-      const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
-      if (memberSlidePage >= totalPages) memberSlidePage = totalPages - 1;
-
-      const start = memberSlidePage * pageSize;
-      const slice = list.slice(start, start + pageSize);
-
-      document.getElementById('memberCountLabel').textContent = `Menampilkan ${slice.length} dari ${list.length} anggota (${pageSize}/slide)`;
-      document.getElementById('memberSlideIndicator').textContent = `${memberSlidePage + 1} / ${totalPages}`;
-      document.getElementById('prevMemberSlideBtn').disabled = memberSlidePage <= 0;
-      document.getElementById('nextMemberSlideBtn').disabled = memberSlidePage >= totalPages - 1;
-
-      const grid = document.getElementById('memberDirectoryGrid');
-      grid.innerHTML = slice.length ? slice.map(m => `
-        <div class="member-card">
-          <div>
-            <span class="member-id-badge tabular-nums">${m.id}</span>
-            <h4>${m.name}</h4>
-            <p>${m.city}</p>
-          </div>
-          <span class="status-pill">${m.status}</span>
-        </div>
-      `).join('') : '<p style="color:#a3a3a3; grid-column:1/-1;">Tidak ada anggota sesuai filter.</p>';
-    }
-
-    /* Multi-Step Form Slider & Provinsi + Kota/Kabupaten Terpecah */
-    function populateProvinces() {
-      const provSelect = document.getElementById('regProvince');
-      const provinces = Object.keys(provinsiKabupatenMap);
-      provSelect.innerHTML = provinces.map(p => `<option value="${p}">${p}</option>`).join('');
-      provSelect.value = 'DKI Jakarta';
-      populateKabupatenByProvince();
-    }
-
-    function populateKabupatenByProvince() {
-      const prov = document.getElementById('regProvince').value;
-      const kabSelect = document.getElementById('regKabupaten');
-      const list = provinsiKabupatenMap[prov] || [];
-      kabSelect.innerHTML = list.map(k => `<option value="${k}">${k}</option>`).join('') + '<option value="Kota / Kabupaten Lainnya">Kota / Kabupaten Lainnya</option>';
-    }
-
-    function toggleCustomGenreInput() {
-      const genreVal = document.getElementById('regGenre').value;
-      const wrap = document.getElementById('customGenreWrap');
-      const customInput = document.getElementById('regGenreCustom');
-      const isCustom = genreVal === 'CUSTOM';
-      wrap.style.display = isCustom ? 'block' : 'none';
-      customInput.required = isCustom;
-    }
-
-    function goFormStep(stepIndex) {
-      if (stepIndex === 1) {
-        const name = document.getElementById('regName').value.trim();
-        const phone = document.getElementById('regPhone').value.trim();
-        if (!name || !phone) {
-          showToast('Lengkapi Nama dan Nomor WhatsApp terlebih dahulu');
-          return;
-        }
-      }
-      if (stepIndex === 2) {
-        const ig = document.getElementById('regIg').value.trim();
-        const gear = document.getElementById('regGear').value.trim();
-        const genreSel = document.getElementById('regGenre').value;
-        const genreCustom = document.getElementById('regGenreCustom').value.trim();
-        if (!ig || !gear) {
-          showToast('Lengkapi Akun Instagram dan Kamera/Perangkat');
-          return;
-        }
-        if (genreSel === 'CUSTOM' && !genreCustom) {
-          showToast('Tuliskan genre fotografi pilihan kamu');
-          return;
-        }
-      }
-
-      currentFormStep = stepIndex;
-      const track = document.getElementById('formSliderTrack');
-      track.style.transform = `translateX(-${stepIndex * 100}%)`;
-
-      [0, 1, 2].forEach(idx => {
-        document.getElementById(`stepDot${idx}`).classList.toggle('active', idx <= stepIndex);
-      });
-    }
-
-    function submitToGoogleFormBackground(payload) {
-      if (!GOOGLE_FORM_CONFIG.enabled) return;
-      const formData = new URLSearchParams();
-      formData.append(GOOGLE_FORM_CONFIG.entries.name, payload.name);
-      formData.append(GOOGLE_FORM_CONFIG.entries.phone, payload.phone);
-      formData.append(GOOGLE_FORM_CONFIG.entries.province, payload.province);
-      formData.append(GOOGLE_FORM_CONFIG.entries.kabupaten, payload.kabupaten);
-      formData.append(GOOGLE_FORM_CONFIG.entries.ig, payload.ig);
-      formData.append(GOOGLE_FORM_CONFIG.entries.gear, payload.gear);
-      formData.append(GOOGLE_FORM_CONFIG.entries.genre, payload.genre);
-      formData.append(GOOGLE_FORM_CONFIG.entries.reason, payload.reason);
-      formData.append(GOOGLE_FORM_CONFIG.entries.username, payload.user);
-
-      fetch(GOOGLE_FORM_CONFIG.actionUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: formData.toString()
-      }).catch(() => {});
-    }
-
-    function handleNewRegistration(e) {
+    function handleAddStoreProduct(e) {
       e.preventDefault();
-      const genreSel = document.getElementById('regGenre').value;
-      const finalGenre = genreSel === 'CUSTOM'
-        ? document.getElementById('regGenreCustom').value.trim()
-        : genreSel;
-
-      const payload = {
-        name: document.getElementById('regName').value.trim(),
-        phone: document.getElementById('regPhone').value.trim(),
-        province: document.getElementById('regProvince').value,
-        kabupaten: document.getElementById('regKabupaten').value,
-        ig: document.getElementById('regIg').value.trim(),
-        gear: document.getElementById('regGear').value.trim(),
-        genre: finalGenre,
-        reason: document.getElementById('regReason').value.trim() || '-',
-        user: document.getElementById('regUser').value.trim()
-      };
-
-      const nextNum = members.length + 90;
-      const newId = 'SJC-' + String(nextNum).padStart(3, '0');
-
-      submitToGoogleFormBackground(payload);
-
-      const waLines = [
-        'Halo Admin SJC, saya mendaftar anggota baru:',
-        '',
-        `• ID Sementara : ${newId}`,
-        `• Status Akun  : PENDING`,
-        `• Nama Lengkap : ${payload.name}`,
-        `• No. WhatsApp : ${payload.phone}`,
-        `• Provinsi     : ${payload.province}`,
-        `• Kota/Kab     : ${payload.kabupaten}`,
-        `• Instagram    : ${payload.ig}`,
-        `• Perangkat    : ${payload.gear}`,
-        `• Genre Minat  : ${payload.genre}`,
-        `• Username     : ${payload.user}`,
-        `• Alasan Gabung: ${payload.reason}`,
-        '',
-        'Siap menerima tantangan seleksi masuk komunitas!'
-      ].join('\n');
-
-      document.getElementById('regStatusBox').innerHTML = `
-        Pendaftaran <strong>${payload.name}</strong> tercatat dengan ID <span class="tabular-nums"><strong>${newId}</strong></span> (Status: <strong>PENDING</strong>). Mengarahkan ke WhatsApp admin untuk tantangan seleksi...
-      `;
-
-      showToast(`Pendaftaran ${newId} dikirim ke Database & WA Admin`);
-      openWhatsAppAdmin(waLines);
-      e.target.reset();
-      toggleCustomGenreInput();
-      populateProvinces();
-      goFormStep(0);
-    }
-
-    function handleClaimLegacyId() {
-      const rawInput = document.getElementById('claimIdInput').value.trim().toUpperCase();
-      const pass = document.getElementById('claimPassInput').value.trim();
-      if (!rawInput) {
-        showToast('Masukkan nomor urut lama atau ID SJC');
-        return;
-      }
-      const digits = rawInput.replace(/\D/g, '');
-      const normalizedId = 'SJC-' + String(Number(digits || 0)).padStart(3, '0');
-      const found = members.find(m => m.id === normalizedId);
-
-      const box = document.getElementById('claimResultBox');
-      if (found) {
-        loggedInMember = { ...found };
-        syncLoginUIState();
-        box.innerHTML = `ID lama <strong>${found.id}</strong> atas nama <strong>${found.name}</strong> (${found.city}) aktif & otomatis login. ${pass ? 'PIN tersimpan.' : ''}`;
-        showToast(`ID Lama ${found.id} aktif & login!`);
-      } else {
-        box.innerHTML = `Nomor <strong>${normalizedId}</strong> belum ada di daftar contoh migrasi. Coba <strong>SJC-001</strong>, <strong>SJC-014</strong>, atau <strong>SJC-042</strong>.`;
-        showToast('ID lama tidak ditemukan di data contoh');
-      }
-    }
-
-    function syncNavHighlightOnScroll() {
-      if (document.getElementById('storeView').style.display !== 'none') {
-        setActiveNavButton('headerStoreBtn');
-        return;
-      }
-      const tracked = [
-        { id: 'daftar-section', btn: 'navDaftarBtn' },
-        { id: 'domisili-section', btn: 'navDomisiliBtn' },
-        { id: 'jurnal-section', btn: 'navJurnalBtn' },
-        { id: 'event-section', btn: 'navEventBtn' },
-        { id: 'program-section', btn: 'navProgramBtn' },
-        { id: 'kenapa-section', btn: 'navKenapaBtn' },
-        { id: 'tentang-section', btn: 'navTentangBtn' }
-      ];
-      const headerOffset = (document.querySelector('.main-header')?.offsetHeight || 64) + 48;
-      const scrollMarker = window.scrollY + headerOffset;
-
-      if (window.scrollY < 260) {
-        setActiveNavButton('navHomeBtn');
-        return;
-      }
-
-      for (const item of tracked) {
-        const sec = document.getElementById(item.id);
-        if (sec && scrollMarker >= sec.offsetTop) {
-          setActiveNavButton(item.btn);
-          break;
-        }
-      }
-    }
-
-    function triggerRevealCheck() {
-      const items = document.querySelectorAll('.reveal');
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      items.forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < vh * 0.94 && rect.bottom > 0) {
-          el.classList.add('is-visible');
-        }
+      storeCatalog.unshift({
+        id: 'PRD-' + String(storeCatalog.length + 1).padStart(2, '0'),
+        title: document.getElementById('newProdTitle').value.trim(),
+        category: document.getElementById('newProdCat').value,
+        price: Number(document.getElementById('newProdPrice').value),
+        memberPrice: Number(document.getElementById('newProdMemberPrice').value),
+        format: document.getElementById('newProdFormat').value.trim()
       });
+      renderAdminStoreList();
+      showToast('Produk digital ditambahkan');
+      e.target.reset();
     }
 
-    window.addEventListener('scroll', () => {
-      triggerRevealCheck();
-      syncNavHighlightOnScroll();
-      const heroBg = document.getElementById('heroParallaxBg');
-      if (heroBg) {
-        const y = Math.min(window.scrollY * 0.14, 60);
-        heroBg.style.transform = `translateY(${y}px)`;
-      }
-    }, { passive: true });
+    function removeStoreProduct(idx) {
+      storeCatalog.splice(idx, 1);
+      renderAdminStoreList();
+      showToast('Produk dihapus dari daftar');
+    }
 
-    window.addEventListener('resize', () => {
-      renderMembers();
-      if (window.innerWidth > 980) {
-        toggleMobileDrawer(false);
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('adminSelectLogin').value;
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (pin.length < 4) {
+        showToast('PIN minimal 4 digit');
+        return;
       }
-    });
+      currentAdminUser = user;
+      document.getElementById('adminSessionLabel').textContent = user;
+      closeModal('adminLoginModal');
+      showToast(`Login Admin aktif: ${user}`);
+      e.target.reset();
+    }
+
+    function saveGasUrl() {
+      const url = document.getElementById('gasWebAppUrlInput').value.trim();
+      if (!url) {
+        showToast('Masukkan URL Web App Apps Script');
+        return;
+      }
+      localStorage.setItem('sjc_gas_webapp_url', url);
+      showToast('URL Apps Script tersimpan');
+    }
+
+    function syncFromGoogleSheets() {
+      const url = getGasUrl();
+      if (!url) {
+        showToast('Simpan URL Web App Apps Script terlebih dahulu');
+        return;
+      }
+      showToast('Menarik data dari Google Sheets...');
+      fetch(url)
+        .then(r => r.json())
+        .then(data => {
+          if (!data || data.ok === false) {
+            showToast(data?.error || 'Gagal menarik data dari Sheets');
+            return;
+          }
+          if (Array.isArray(data.pending)) pendingApplicants = data.pending;
+          if (Array.isArray(data.active)) activeMembers = data.active;
+          if (Array.isArray(data.admins) && data.admins.length) adminTeam = data.admins;
+          updateKpis();
+          renderAdminTable();
+          showToast('Sinkronisasi Big Database berhasil!');
+        })
+        .catch(() => showToast('Gagal terhubung ke endpoint Apps Script'));
+    }
+
+    function handleCsvUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const target = document.getElementById('csvImportTarget').value;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const lines = String(evt.target.result || '').split(/\r?\n/).filter(Boolean);
+        if (lines.length <= 1) {
+          showToast('File CSV kosong atau hanya berisi header');
+          return;
+        }
+        let imported = 0;
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(',');
+          if (cols.length < 5) continue;
+          const rowObj = {
+            timestamp: (cols[0] || '').replace(/"/g, '').trim(),
+            name: (cols[1] || '').replace(/"/g, '').trim(),
+            wa: (cols[2] || '').replace(/"/g, '').trim(),
+            email: (cols[3] || '').replace(/"/g, '').trim(),
+            city: (cols[4] || '').replace(/"/g, '').trim(),
+            ig: (cols[5] || '').replace(/"/g, '').trim(),
+            source: (cols[6] || '').replace(/"/g, '').trim(),
+            motivation: (cols[7] || '').replace(/"/g, '').trim(),
+            programReady: (cols[8] || 'Ya, saya bersedia').replace(/"/g, '').trim()
+          };
+          if (!rowObj.name) continue;
+          if (target === 'ACTIVE') {
+            activeMembers.push({ ...rowObj, id: getNextMemberId(), joined: rowObj.timestamp, status: 'ACTIVE' });
+          } else {
+            pendingApplicants.push({ ...rowObj, status: 'PENDING' });
+          }
+          imported++;
+        }
+        updateKpis();
+        renderAdminTable();
+        showToast(`${imported} baris berhasil diimpor dari CSV`);
+      };
+      reader.readAsText(file);
+    }
+
+    function exportActiveMembersCSV() {
+      const header = ['ID_Member', 'Tanggal_Gabung', 'Nama', 'No_WA', 'Email', 'Asal_Kota_Kabupaten', 'Instagram', 'Status'];
+      const rows = activeMembers.map(m => [
+        m.id, m.joined, `"${m.name}"`, `"${m.wa}"`, m.email, `"${m.city}"`, m.ig, m.status
+      ].join(','));
+      const csvContent = 'data:text/csv;charset=utf-8,' + [header.join(','), ...rows].join('\n');
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csvContent));
+      link.setAttribute('download', 'Anggota_SJC_Export.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('CSV Anggota SJC berhasil diunduh');
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
-      populateProvinces();
-      toggleCustomGenreInput();
-      renderHomeFeatured();
-      renderJurnalGrid();
-      renderMembers();
-      updateCartBadge();
-      triggerRevealCheck();
-      setTimeout(triggerRevealCheck, 150);
+      document.getElementById('adminSessionLabel').textContent = currentAdminUser;
+      const savedUrl = localStorage.getItem('sjc_gas_webapp_url') || DEFAULT_GAS_WEBAPP_URL;
+      document.getElementById('gasWebAppUrlInput').value = savedUrl;
+      updateKpis();
+      renderAdminTable();
+      syncFromGoogleSheets();
     });
   </script>
 </body>
