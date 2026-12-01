@@ -2282,31 +2282,19 @@
     }
 
     function normalizeMemberId(raw) {
-      const clean = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+      const clean = String(raw || '').trim().toUpperCase();
       if (!clean) return '';
-      const withoutPrefix = clean.startsWith('SJC-') ? clean.slice(4) : (clean.startsWith('SJC') ? clean.slice(3) : clean);
-      if (/^\d+$/.test(withoutPrefix)) {
-        const numVal = Number(withoutPrefix);
-        return 'SJC-' + String(numVal).padStart(3, '0');
+      if (clean.startsWith('SJC-')) {
+        const suffix = clean.slice(4).trim();
+        if (/^\d+$/.test(suffix) && suffix.length <= 4) {
+          return 'SJC-' + String(Number(suffix)).padStart(3, '0');
+        }
+        return 'SJC-' + suffix;
       }
-      return clean.startsWith('SJC-') ? clean : ('SJC-' + clean);
-    }
-
-    function extractIdDigits(raw) {
-      return String(raw || '').replace(/\D/g, '').replace(/^0+/, '');
-    }
-
-    function findMemberByAnyId(rawInput) {
-      const rawUpper = String(rawInput || '').trim().toUpperCase();
-      const normId = normalizeMemberId(rawInput);
-      const targetDigits = extractIdDigits(rawInput);
-
-      return members.find(m => {
-        const mIdUpper = String(m.id || '').trim().toUpperCase();
-        if (mIdUpper === rawUpper || mIdUpper === normId) return true;
-        if (targetDigits && extractIdDigits(mIdUpper) === targetDigits) return true;
-        return false;
-      });
+      if (/^\d+$/.test(clean) && clean.length <= 4) {
+        return 'SJC-' + String(Number(clean)).padStart(3, '0');
+      }
+      return 'SJC-' + clean;
     }
 
     function getSavedPinsMap() {
@@ -2324,6 +2312,51 @@
       localStorage.setItem('sjc_member_pins_v1', JSON.stringify(map));
     }
 
+    function parseShiftedActiveRow(m, idx) {
+      const idVal = String(m.id || '').trim();
+      const joinedVal = String(m.joined || '').trim();
+      const nameVal = String(m.name || '').trim();
+      const waVal = String(m.wa || '').trim();
+      const emailVal = String(m.email || '').trim();
+      const cityVal = String(m.city || '').trim();
+      const statusVal = String(m.status || '').trim();
+
+      // Deteksi apakah kolom di Code.gs bergeser (karena sheet Anggota SJC tidak punya kolom ID SJC di kolom A)
+      const looksLikeTimestamp = /GMT|202\d|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec/i.test(idVal) && !idVal.toUpperCase().startsWith('SJC-');
+      const looksLikePhone = /^[+\d\s-]{7,}$/.test(nameVal) && !/@/.test(nameVal);
+      const looksLikeEmail = /@/.test(waVal);
+
+      if (looksLikeTimestamp || looksLikePhone || looksLikeEmail) {
+        const realName = joinedVal;
+        const realWa = nameVal;
+        const realEmail = waVal;
+        const realCity = emailVal || 'Indonesia';
+        const isAgreementText = /aturan keanggotaan|menyetujui|bersedia/i.test(statusVal);
+        const realStatus = (!statusVal || isAgreementText) ? 'ACTIVE' : statusVal.toUpperCase();
+        const sequentialId = 'SJC-' + String(idx + 1).padStart(3, '0');
+
+        return {
+          id: sequentialId,
+          name: realName,
+          city: realCity,
+          wa: realWa,
+          email: realEmail,
+          status: realStatus
+        };
+      }
+
+      const resolvedId = idVal ? normalizeMemberId(idVal) : ('SJC-' + String(idx + 1).padStart(3, '0'));
+      const isAgreementText = /aturan keanggotaan|menyetujui|bersedia/i.test(statusVal);
+      return {
+        id: resolvedId,
+        name: nameVal,
+        city: cityVal || 'Indonesia',
+        wa: waVal,
+        email: emailVal,
+        status: (!statusVal || isAgreementText) ? 'ACTIVE' : statusVal.toUpperCase()
+      };
+    }
+
     async function fetchMembersFromGoogleSheets() {
       const labelEl = document.getElementById('memberCountLabel');
       if (labelEl) labelEl.textContent = 'Menyinkronkan database anggota SJC...';
@@ -2332,18 +2365,9 @@
         const res = await fetch(SJC_GAS_WEBAPP_URL);
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.active)) {
-          members = data.active.map((m, idx) => {
-            const rawSheetId = String(m.id || '').trim();
-            const resolvedId = rawSheetId ? normalizeMemberId(rawSheetId) : ('SJC-' + String(idx + 1).padStart(3, '0'));
-            return {
-              id: resolvedId,
-              name: String(m.name || '').trim(),
-              city: String(m.city || 'Indonesia').trim(),
-              wa: String(m.wa || '').trim(),
-              email: String(m.email || '').trim(),
-              status: String(m.status || 'ACTIVE').trim().toUpperCase()
-            };
-          }).filter(m => m.name);
+          members = data.active
+            .map((m, idx) => parseShiftedActiveRow(m, idx))
+            .filter(m => m.name);
 
           isDatabaseLoaded = true;
           populateCityFilterDropdown();
@@ -2471,8 +2495,9 @@
         submitBtn.textContent = 'Masuk ke Portal Member';
       }
 
+      const rawUpper = rawId.toUpperCase();
       const normalizedId = normalizeMemberId(rawId);
-      const found = findMemberByAnyId(rawId);
+      const found = members.find(m => m.id === normalizedId || m.id === rawUpper);
 
       if (!found) {
         errBox.textContent = `ID Member "${normalizedId}" tidak ditemukan di database resmi Anggota SJC.`;
@@ -2985,8 +3010,9 @@
         await fetchMembersFromGoogleSheets();
       }
 
+      const rawUpper = rawInput.toUpperCase();
       const normalizedId = normalizeMemberId(rawInput);
-      const found = findMemberByAnyId(rawInput);
+      const found = members.find(m => m.id === normalizedId || m.id === rawUpper);
 
       if (!found) {
         box.innerHTML = `ID <strong>${normalizedId}</strong> tidak ditemukan di database resmi <strong>Anggota SJC</strong>.`;
