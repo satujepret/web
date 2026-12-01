@@ -2255,14 +2255,58 @@
     function normalizePhoneDigits(raw) {
       let digits = String(raw || '').replace(/\D/g, '');
       if (digits.startsWith('62')) digits = '0' + digits.slice(2);
+      else if (digits.startsWith('8') && digits.length >= 9) digits = '0' + digits;
       return digits;
     }
 
+    function isContactMatching(inputStr, memberObj) {
+      const cleanInput = String(inputStr || '').trim();
+      if (!cleanInput || !memberObj) return false;
+
+      // 1. Cek kecocokan Email
+      const inputEmail = cleanInput.toLowerCase();
+      const dbEmail = String(memberObj.email || '').trim().toLowerCase();
+      if (inputEmail.includes('@') && dbEmail && inputEmail === dbEmail) {
+        return true;
+      }
+
+      // 2. Cek kecocokan Nomor WhatsApp (dukung 08xx, +628xx, 628xx, tanpa 0 di depan, spasi/strip)
+      const inDigits = normalizePhoneDigits(cleanInput);
+      const dbDigits = normalizePhoneDigits(memberObj.wa);
+      if (inDigits.length >= 8 && dbDigits.length >= 8) {
+        if (inDigits === dbDigits) return true;
+        if (inDigits.slice(-9) === dbDigits.slice(-9)) return true;
+      }
+
+      return false;
+    }
+
     function normalizeMemberId(raw) {
-      const clean = String(raw || '').trim().toUpperCase();
-      const digits = clean.replace(/\D/g, '');
-      if (!digits) return clean;
-      return 'SJC-' + String(Number(digits)).padStart(3, '0');
+      const clean = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+      if (!clean) return '';
+      const withoutPrefix = clean.startsWith('SJC-') ? clean.slice(4) : (clean.startsWith('SJC') ? clean.slice(3) : clean);
+      if (/^\d+$/.test(withoutPrefix)) {
+        const numVal = Number(withoutPrefix);
+        return 'SJC-' + String(numVal).padStart(3, '0');
+      }
+      return clean.startsWith('SJC-') ? clean : ('SJC-' + clean);
+    }
+
+    function extractIdDigits(raw) {
+      return String(raw || '').replace(/\D/g, '').replace(/^0+/, '');
+    }
+
+    function findMemberByAnyId(rawInput) {
+      const rawUpper = String(rawInput || '').trim().toUpperCase();
+      const normId = normalizeMemberId(rawInput);
+      const targetDigits = extractIdDigits(rawInput);
+
+      return members.find(m => {
+        const mIdUpper = String(m.id || '').trim().toUpperCase();
+        if (mIdUpper === rawUpper || mIdUpper === normId) return true;
+        if (targetDigits && extractIdDigits(mIdUpper) === targetDigits) return true;
+        return false;
+      });
     }
 
     function getSavedPinsMap() {
@@ -2288,14 +2332,18 @@
         const res = await fetch(SJC_GAS_WEBAPP_URL);
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.active)) {
-          members = data.active.map((m, idx) => ({
-            id: normalizeMemberId(m.id || ('SJC-' + String(idx + 1).padStart(3, '0'))),
-            name: String(m.name || '').trim(),
-            city: String(m.city || 'Indonesia').trim(),
-            wa: String(m.wa || '').trim(),
-            email: String(m.email || '').trim(),
-            status: String(m.status || 'ACTIVE').trim().toUpperCase()
-          })).filter(m => m.name);
+          members = data.active.map((m, idx) => {
+            const rawSheetId = String(m.id || '').trim();
+            const resolvedId = rawSheetId ? normalizeMemberId(rawSheetId) : ('SJC-' + String(idx + 1).padStart(3, '0'));
+            return {
+              id: resolvedId,
+              name: String(m.name || '').trim(),
+              city: String(m.city || 'Indonesia').trim(),
+              wa: String(m.wa || '').trim(),
+              email: String(m.email || '').trim(),
+              status: String(m.status || 'ACTIVE').trim().toUpperCase()
+            };
+          }).filter(m => m.name);
 
           isDatabaseLoaded = true;
           populateCityFilterDropdown();
@@ -2424,7 +2472,7 @@
       }
 
       const normalizedId = normalizeMemberId(rawId);
-      const found = members.find(m => m.id === normalizedId);
+      const found = findMemberByAnyId(rawId);
 
       if (!found) {
         errBox.textContent = `ID Member "${normalizedId}" tidak ditemukan di database resmi Anggota SJC.`;
@@ -2439,18 +2487,11 @@
       }
 
       // Cocokkan kredensial dengan database (No. WhatsApp terdaftar, Email terdaftar, atau PIN aktivasi)
-      const inputPhone = normalizePhoneDigits(secretInput);
-      const dbPhone = normalizePhoneDigits(found.wa);
-      const inputEmail = secretInput.toLowerCase();
-      const dbEmail = String(found.email || '').trim().toLowerCase();
       const savedPins = getSavedPinsMap();
       const savedPin = savedPins[found.id];
-
-      const isPhoneMatch = inputPhone.length >= 8 && dbPhone.length >= 8 && inputPhone === dbPhone;
-      const isEmailMatch = inputEmail.includes('@') && dbEmail && inputEmail === dbEmail;
       const isPinMatch = Boolean(savedPin && secretInput === savedPin);
 
-      if (!isPhoneMatch && !isEmailMatch && !isPinMatch) {
+      if (!isContactMatching(secretInput, found) && !isPinMatch) {
         errBox.textContent = 'Verifikasi gagal. Nomor WhatsApp, Email, atau PIN tidak cocok dengan data anggota di database.';
         errBox.style.display = 'block';
         return;
@@ -2945,7 +2986,7 @@
       }
 
       const normalizedId = normalizeMemberId(rawInput);
-      const found = members.find(m => m.id === normalizedId);
+      const found = findMemberByAnyId(rawInput);
 
       if (!found) {
         box.innerHTML = `ID <strong>${normalizedId}</strong> tidak ditemukan di database resmi <strong>Anggota SJC</strong>.`;
@@ -2953,15 +2994,7 @@
         return;
       }
 
-      const inputPhone = normalizePhoneDigits(contactInput);
-      const dbPhone = normalizePhoneDigits(found.wa);
-      const inputEmail = contactInput.toLowerCase();
-      const dbEmail = String(found.email || '').trim().toLowerCase();
-
-      const isPhoneMatch = inputPhone.length >= 8 && dbPhone.length >= 8 && inputPhone === dbPhone;
-      const isEmailMatch = inputEmail.includes('@') && dbEmail && inputEmail === dbEmail;
-
-      if (!isPhoneMatch && !isEmailMatch) {
+      if (!isContactMatching(contactInput, found)) {
         box.innerHTML = `Verifikasi gagal untuk <strong>${found.id}</strong>. Nomor WhatsApp atau Email tidak cocok dengan database resmi.`;
         showToast('Data kontak tidak cocok dengan database');
         return;
