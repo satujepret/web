@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Panel — Satu Jepret Community</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap)" rel="stylesheet">
+  <script src="[https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js](https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js)"></script>
   <style>
     :root {
       --bg-page: #050505;
@@ -741,6 +741,7 @@
           <p>Terhubung dengan struktur <strong>Databse Anggota SJC</strong> (Form Anggota baru • Anggota SJC • Admin SJC).</p>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn-xs btn-xs-outline" style="padding: 9px 14px;" onclick="syncFromGoogleSheets()">↻ Tarik Data Sheets</button>
           <button type="button" class="btn-xs btn-xs-outline" style="padding: 9px 14px;" onclick="exportActiveMembersCSV()">Export CSV Anggota</button>
           <button type="button" class="btn-xs btn-xs-dark" style="padding: 9px 14px; border-color: #ffffff;" onclick="openModal('addMemberModal')">+ Tambah Anggota Manual</button>
         </div>
@@ -834,7 +835,7 @@
               </div>
               <div class="form-group">
                 <label>URL Gambar Poster (Rasio 4:5)</label>
-                <input type="url" id="cfgEventPoster" value="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&h=1000&q=85" required />
+                <input type="url" id="cfgEventPoster" value="[https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&h=1000&q=85](https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&h=1000&q=85)" required />
               </div>
               <div class="form-group">
                 <label>Deskripsi Singkat Acara</label>
@@ -848,7 +849,7 @@
             <h3>Pratinjau Poster 4:5 & Ringkasan</h3>
             <p class="desc">Pastikan poster menggunakan rasio 4:5 agar proporsional di PC maupun HP.</p>
             <div style="display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap;">
-              <img id="previewEventPosterImg" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&h=1000&q=85" alt="Preview Poster 4:5" style="width: 160px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; border: 1px solid #0a0a0a;" />
+              <img id="previewEventPosterImg" src="[https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&h=1000&q=85](https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&h=1000&q=85)" alt="Preview Poster 4:5" style="width: 160px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; border: 1px solid #0a0a0a;" />
               <div style="flex: 1; min-width: 200px;">
                 <span class="badge-status badge-active" style="margin-bottom: 8px;">UPCOMING EVENT</span>
                 <h4 id="previewEventTitleText" style="font-size: 16px; font-weight: 800; margin-bottom: 6px;">SJC Talk & Bedah Foto: Storytelling Cahaya Alami</h4>
@@ -912,11 +913,11 @@
           <div class="white-panel">
             <h3>Koneksi Google Apps Script (Big Database)</h3>
             <p class="desc">
-              Hubungkan Web App Google Apps Script dari spreadsheet <strong>Databse Anggota SJC</strong> agar setiap ACC di portal admin langsung memperbarui tab <em>Form Anggota baru</em> dan <em>Anggota SJC</em>.
+              Terhubung ke Web App Google Apps Script dari spreadsheet <strong>Databse Anggota SJC</strong> agar setiap ACC di portal admin langsung memperbarui tab <em>Form Anggota baru</em> dan <em>Anggota SJC</em>.
             </p>
             <div class="form-group">
               <label>URL Web App Google Apps Script</label>
-              <input type="url" id="gasWebAppUrlInput" placeholder="https://script.google.com/macros/s/xxxxx/exec" />
+              <input type="url" id="gasWebAppUrlInput" placeholder="[https://script.google.com/macros/s/xxxxx/exec](https://script.google.com/macros/s/xxxxx/exec)" />
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <button type="button" class="btn-dark-solid" onclick="saveGasUrl()">Simpan Endpoint</button>
@@ -1022,7 +1023,8 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
-    // Data awal diselaraskan dengan 3 tab di Databse Anggota SJC.xlsx
+    const DEFAULT_GAS_WEBAPP_URL = '[https://script.google.com/macros/s/AKfycbzMNTEAvdpqvcLxtaJnHf-E0LfiJy0A5P67MEkDCn85ZbKJDPj1jgUGtH82HJoO31g/exec](https://script.google.com/macros/s/AKfycbzMNTEAvdpqvcLxtaJnHf-E0LfiJy0A5P67MEkDCn85ZbKJDPj1jgUGtH82HJoO31g/exec)';
+
     let pendingApplicants = [
       {
         timestamp: '23-Jul-2024',
@@ -1030,7 +1032,7 @@
         wa: '085221332430',
         email: 'deniraachmad@gmail.com',
         city: 'Bandung',
-        ig: 'https://www.instagram.com/koakuma.ringo',
+        ig: '[https://www.instagram.com/koakuma.ringo](https://www.instagram.com/koakuma.ringo)',
         source: 'Instagram',
         motivation: 'Ingin belajar dan bertumbuh bersama komunitas fotografi.',
         programReady: 'Ya, saya bersedia',
@@ -1042,7 +1044,7 @@
         wa: '085876654168',
         email: 'yaasembarang72@gmail.com',
         city: 'Semarang',
-        ig: 'https://www.instagram.com/alvino.kind',
+        ig: '[https://www.instagram.com/alvino.kind](https://www.instagram.com/alvino.kind)',
         source: 'Teman',
         motivation: 'Karna saya ingin belajar dan menjadi fotografer.',
         programReady: 'Ya, saya bersedia',
@@ -1054,7 +1056,7 @@
         wa: '+6285765216120',
         email: 'dhiansyara97@gmail.com',
         city: 'Kabupaten Bener Meriah, Aceh',
-        ig: 'https://www.instagram.com/imaji_photoo',
+        ig: '[https://www.instagram.com/imaji_photoo](https://www.instagram.com/imaji_photoo)',
         source: 'Poster Story IG',
         motivation: 'Ingin berkembang dan menambah ilmu juga.',
         programReady: 'Ya, saya bersedia',
@@ -1066,7 +1068,7 @@
         wa: '082360129363',
         email: 'rajabhadiansyah7@gmail.com',
         city: 'Kisaran / Kab. Asahan',
-        ig: 'https://www.instagram.com/rajab.hadiansyah',
+        ig: '[https://www.instagram.com/rajab.hadiansyah](https://www.instagram.com/rajab.hadiansyah)',
         source: 'Teman',
         motivation: 'Motivasi saya supaya mendapatkan wawasan lebih luas, pengalaman yang lebih baik, dan bisa meningkatkan kemampuan saya.',
         programReady: 'Ya, saya bersedia',
@@ -1074,24 +1076,22 @@
       }
     ];
 
-    // Representasi tab Anggota SJC (Nomor urut database lama otomatis menjadi SJC-001 dst.)
     let activeMembers = [
-      { id: 'SJC-001', joined: '21-Apr-2025', name: 'Abdul Azis', wa: '082119582137', email: 'abdulazisiyan@gmail.com', city: 'Sumber, Cirebon', ig: 'https://www.instagram.com/flashback._photography', motivation: 'Pengen Belajar tentang Photography', programReady: 'Ya, saya bersedia', status: 'ACTIVE' },
-      { id: 'SJC-002', joined: '11-May-2025', name: 'Jesh Marwi', wa: '085962536124', email: 'jeshmarwi6@gmail.com', city: 'Bangkalan', ig: 'https://www.instagram.com/jesh.marwi', motivation: 'Untuk menambah wawasan persaudaraan meski dengan smartphone', programReady: 'Ya, saya bersedia', status: 'ACTIVE' },
-      { id: 'SJC-003', joined: '11-May-2025', name: 'Nagara_nata', wa: '085806900049', email: 'nata02jmb14@gmail.com', city: 'Jombang', ig: 'https://www.instagram.com/nata_nagara10', motivation: 'Karna ingin menjadi freelance fotografer wedding', programReady: 'Ya, saya bersedia', status: 'ACTIVE' },
-      { id: 'SJC-004', joined: '11-May-2025', name: 'Fariz Dwi', wa: '083893379756', email: 'farizdwijanuardi@gmail.com', city: 'Samarinda', ig: 'https://www.instagram.com/farizdije', motivation: 'Ingin memperbanyak teman sehobi sefrekuensi tentang pandangan kamera', programReady: 'Ya, saya bersedia', status: 'ACTIVE' },
-      { id: 'SJC-005', joined: '15-May-2025', name: 'Rizki Agustin Fauziah', wa: '081299344645', email: 'mike.mikey2806@gmail.com', city: 'Kota Tangerang', ig: 'https://www.instagram.com/kyy_rizky28', motivation: 'Saya ingin belajar lebih dalam terkait fotografi', programReady: 'Ya, saya bersedia', status: 'ACTIVE' },
-      { id: 'SJC-082', joined: '14-Mar-2026', name: 'Satria Nur Alamsyah', wa: '083863808031', email: 'satrianuralamsyah13@gmail.com', city: 'Bogor', ig: 'https://www.instagram.com/satria_syah18', motivation: 'Menambah relasi dan mencari partner sesama fotografer', programReady: 'Tidak, karena saya punya kesibukan lain', status: 'ACTIVE' }
+      { id: 'SJC-001', joined: '21-Apr-2025', name: 'Abdul Azis', wa: '082119582137', email: 'abdulazisiyan@gmail.com', city: 'Sumber, Cirebon', ig: '[https://www.instagram.com/flashback._photography](https://www.instagram.com/flashback._photography)', motivation: 'Pengen Belajar tentang Photography', programReady: 'Ya, saya bersedia', status: 'ACTIVE' },
+      { id: 'SJC-002', joined: '11-May-2025', name: 'Jesh Marwi', wa: '085962536124', email: 'jeshmarwi6@gmail.com', city: 'Bangkalan', ig: '[https://www.instagram.com/jesh.marwi](https://www.instagram.com/jesh.marwi)', motivation: 'Untuk menambah wawasan persaudaraan meski dengan smartphone', programReady: 'Ya, saya bersedia', status: 'ACTIVE' },
+      { id: 'SJC-003', joined: '11-May-2025', name: 'Nagara_nata', wa: '085806900049', email: 'nata02jmb14@gmail.com', city: 'Jombang', ig: '[https://www.instagram.com/nata_nagara10](https://www.instagram.com/nata_nagara10)', motivation: 'Karna ingin menjadi freelance fotografer wedding', programReady: 'Ya, saya bersedia', status: 'ACTIVE' },
+      { id: 'SJC-004', joined: '11-May-2025', name: 'Fariz Dwi', wa: '083893379756', email: 'farizdwijanuardi@gmail.com', city: 'Samarinda', ig: '[https://www.instagram.com/farizdije](https://www.instagram.com/farizdije)', motivation: 'Ingin memperbanyak teman sehobi sefrekuensi tentang pandangan kamera', programReady: 'Ya, saya bersedia', status: 'ACTIVE' },
+      { id: 'SJC-005', joined: '15-May-2025', name: 'Rizki Agustin Fauziah', wa: '081299344645', email: 'mike.mikey2806@gmail.com', city: 'Kota Tangerang', ig: '[https://www.instagram.com/kyy_rizky28](https://www.instagram.com/kyy_rizky28)', motivation: 'Saya ingin belajar lebih dalam terkait fotografi', programReady: 'Ya, saya bersedia', status: 'ACTIVE' },
+      { id: 'SJC-082', joined: '14-Mar-2026', name: 'Satria Nur Alamsyah', wa: '083863808031', email: 'satrianuralamsyah13@gmail.com', city: 'Bogor', ig: '[https://www.instagram.com/satria_syah18](https://www.instagram.com/satria_syah18)', motivation: 'Menambah relasi dan mencari partner sesama fotografer', programReady: 'Tidak, karena saya punya kesibukan lain', status: 'ACTIVE' }
     ];
 
-    // Representasi tab Admin SJC
-    const adminTeam = [
-      { id: 'ADM-01', joined: '23-Jul-2024', name: 'Rohman', wa: '089640047789', email: 'surohman80@gmail.com', city: 'Jakarta Timur, DKI Jakarta', ig: 'https://www.instagram.com/rohman_1122', role: 'Founder & Lead Admin' },
-      { id: 'ADM-02', joined: '23-Jul-2024', name: 'Amirah Athifah Effendi', wa: '089512394909', email: 'amirahathifah25@gmail.com', city: 'Bogor, Jawa Barat', ig: 'https://www.instagram.com/phonegrapher_zte94', role: 'Admin SJC' },
-      { id: 'ADM-03', joined: '19-Apr-2025', name: 'Yassar abiyyu', wa: '085797701529', email: 'yassarabiyyu01@gmail.com', city: 'Kuningan, Jawa Barat', ig: 'https://www.instagram.com/cerita.inframe', role: 'Admin SJC' },
-      { id: 'ADM-04', joined: '18-May-2025', name: 'Rowi', wa: '085158839317', email: 'rdn312@gmail.com', city: 'Tasikmalaya, Jawa Barat', ig: 'https://www.instagram.com/ar.rowi_', role: 'Admin SJC' },
-      { id: 'ADM-05', joined: '24-Apr-2025', name: 'Elia Putra Wicaksono', wa: '082184499526', email: 'eliaputra.w@gmail.com', city: 'Semarang, Jawa Tengah', ig: 'https://www.instagram.com/ptra_designn', role: 'Admin SJC' },
-      { id: 'ADM-06', joined: '24-Apr-2025', name: 'Budi', wa: '085313940968', email: '-', city: 'Bandung, Jawa Barat', ig: 'https://www.instagram.com/budismile_photograph', role: 'Admin SJC' }
+    let adminTeam = [
+      { id: 'ADM-01', joined: '23-Jul-2024', name: 'Rohman', wa: '089640047789', email: 'surohman80@gmail.com', city: 'Jakarta Timur, DKI Jakarta', ig: '[https://www.instagram.com/rohman_1122](https://www.instagram.com/rohman_1122)', role: 'Founder & Lead Admin' },
+      { id: 'ADM-02', joined: '23-Jul-2024', name: 'Amirah Athifah Effendi', wa: '089512394909', email: 'amirahathifah25@gmail.com', city: 'Bogor, Jawa Barat', ig: '[https://www.instagram.com/phonegrapher_zte94](https://www.instagram.com/phonegrapher_zte94)', role: 'Admin SJC' },
+      { id: 'ADM-03', joined: '19-Apr-2025', name: 'Yassar abiyyu', wa: '085797701529', email: 'yassarabiyyu01@gmail.com', city: 'Kuningan, Jawa Barat', ig: '[https://www.instagram.com/cerita.inframe](https://www.instagram.com/cerita.inframe)', role: 'Admin SJC' },
+      { id: 'ADM-04', joined: '18-May-2025', name: 'Rowi', wa: '085158839317', email: 'rdn312@gmail.com', city: 'Tasikmalaya, Jawa Barat', ig: '[https://www.instagram.com/ar.rowi](https://www.instagram.com/ar.rowi)_', role: 'Admin SJC' },
+      { id: 'ADM-05', joined: '24-Apr-2025', name: 'Elia Putra Wicaksono', wa: '082184499526', email: 'eliaputra.w@gmail.com', city: 'Semarang, Jawa Tengah', ig: '[https://www.instagram.com/ptra_designn](https://www.instagram.com/ptra_designn)', role: 'Admin SJC' },
+      { id: 'ADM-06', joined: '24-Apr-2025', name: 'Budi', wa: '085313940968', email: '-', city: 'Bandung, Jawa Barat', ig: '[https://www.instagram.com/budismile_photograph](https://www.instagram.com/budismile_photograph)', role: 'Admin SJC' }
     ];
 
     let storeCatalog = [
@@ -1103,6 +1103,26 @@
 
     let currentDbTab = 'PENDING';
     let currentAdminUser = 'Rohman';
+
+    function getGasUrl() {
+      const inputEl = document.getElementById('gasWebAppUrlInput');
+      return (inputEl && inputEl.value.trim()) || localStorage.getItem('sjc_gas_webapp_url') || DEFAULT_GAS_WEBAPP_URL;
+    }
+
+    async function postToGas(payload) {
+      const url = getGasUrl();
+      if (!url) return null;
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        return await res.json();
+      } catch (err) {
+        return null;
+      }
+    }
 
     function showToast(msg) {
       const box = document.getElementById('toastBox');
@@ -1258,7 +1278,7 @@
           return matchQ && matchProg;
         });
 
-        tbody.innerHTML = rows.length ? rows.map((m, idx) => `
+        tbody.innerHTML = rows.length ? rows.map((m) => `
           <tr>
             <td class="tabular-nums"><strong>${m.id}</strong></td>
             <td>
@@ -1322,10 +1342,10 @@
         '',
         'Ditunggu karyanya di chat ini ya!'
       ].join('\n');
-      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+      window.open(`[https://wa.me/$](https://wa.me/$){phone}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    function approveApplicant(index) {
+    async function approveApplicant(index) {
       const p = pendingApplicants[index];
       if (!p) return;
       const newId = getNextMemberId();
@@ -1337,6 +1357,7 @@
         email: p.email,
         city: p.city,
         ig: p.ig,
+        source: p.source || 'Seleksi SJC',
         motivation: p.motivation,
         programReady: p.programReady,
         status: 'ACTIVE'
@@ -1346,23 +1367,40 @@
       updateKpis();
       renderAdminTable();
       showToast(`${approved.name} resmi di-ACC dengan ID ${newId}`);
+
+      await postToGas({
+        action: 'approve_member',
+        ...approved,
+        rowIndex: p.rowIndex
+      });
     }
 
-    function rejectApplicant(index) {
+    async function rejectApplicant(index) {
       const p = pendingApplicants[index];
       if (!p) return;
       pendingApplicants.splice(index, 1);
       updateKpis();
       renderAdminTable();
       showToast(`Antrean ${p.name} dihapus`);
+
+      await postToGas({
+        action: 'reject_pending',
+        rowIndex: p.rowIndex
+      });
     }
 
-    function toggleMemberActiveStatus(memberId) {
+    async function toggleMemberActiveStatus(memberId) {
       const m = activeMembers.find(item => item.id === memberId);
       if (!m) return;
       m.status = m.status === 'ACTIVE' ? 'NON-AKTIF' : 'ACTIVE';
       renderAdminTable();
       showToast(`Status ${m.id} diubah menjadi ${m.status}`);
+
+      await postToGas({
+        action: 'toggle_status',
+        id: memberId,
+        status: m.status
+      });
     }
 
     function inspectMemberQr(memberId) {
@@ -1386,7 +1424,7 @@
       const qrBox = document.getElementById('adminQrBox');
       if (typeof QRCode !== 'undefined' && qrBox) {
         new QRCode(qrBox, {
-          text: `https://satujepret.id/verify?id=${m.id}&status=${m.status}`,
+          text: `[https://satujepret.id/verify?id=$](https://satujepret.id/verify?id=$){m.id}&status=${m.status}`,
           width: 104,
           height: 104,
           colorDark: '#0a0a0a',
@@ -1395,19 +1433,19 @@
       }
     }
 
-    function handleManualAddMember(e) {
+    async function handleManualAddMember(e) {
       e.preventDefault();
       const name = document.getElementById('addName').value.trim();
       const wa = document.getElementById('addWa').value.trim();
       const email = document.getElementById('addEmail').value.trim() || '-';
       const city = document.getElementById('addCity').value.trim();
       const igRaw = document.getElementById('addIg').value.trim();
-      const ig = igRaw.startsWith('http') ? igRaw : `https://www.instagram.com/${igRaw.replace(/^@/, '')}`;
+      const ig = igRaw.startsWith('http') ? igRaw : `[https://www.instagram.com/$](https://www.instagram.com/$){igRaw.replace(/^@/, '')}`;
       const status = document.getElementById('addStatus').value;
 
       if (status === 'ACTIVE') {
         const newId = getNextMemberId();
-        activeMembers.unshift({
+        const item = {
           id: newId,
           joined: new Date().toLocaleDateString('id-ID'),
           name,
@@ -1415,13 +1453,16 @@
           email,
           city,
           ig,
+          source: 'Admin Input',
           motivation: 'Input manual oleh Admin SJC',
           programReady: 'Ya, saya bersedia',
           status: 'ACTIVE'
-        });
+        };
+        activeMembers.unshift(item);
         showToast(`${name} ditambahkan sebagai ${newId}`);
+        await postToGas({ action: 'approve_member', ...item });
       } else {
-        pendingApplicants.unshift({
+        const item = {
           timestamp: new Date().toLocaleDateString('id-ID'),
           name,
           wa,
@@ -1432,8 +1473,10 @@
           motivation: 'Input manual antrean seleksi',
           programReady: 'Ya, saya bersedia',
           status: 'PENDING'
-        });
+        };
+        pendingApplicants.unshift(item);
         showToast(`${name} masuk ke antrean PENDING`);
+        await postToGas({ action: 'register_pending', ...item });
       }
 
       updateKpis();
@@ -1519,17 +1562,22 @@
     }
 
     function syncFromGoogleSheets() {
-      const url = localStorage.getItem('sjc_gas_webapp_url');
+      const url = getGasUrl();
       if (!url) {
         showToast('Simpan URL Web App Apps Script terlebih dahulu');
         return;
       }
-      showToast('Menghubungkan ke Google Sheets...');
+      showToast('Menarik data dari Google Sheets...');
       fetch(url)
         .then(r => r.json())
         .then(data => {
+          if (!data || data.ok === false) {
+            showToast(data?.error || 'Gagal menarik data dari Sheets');
+            return;
+          }
           if (Array.isArray(data.pending)) pendingApplicants = data.pending;
           if (Array.isArray(data.active)) activeMembers = data.active;
+          if (Array.isArray(data.admins) && data.admins.length) adminTeam = data.admins;
           updateKpis();
           renderAdminTable();
           showToast('Sinkronisasi Big Database berhasil!');
@@ -1595,10 +1643,11 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('adminSessionLabel').textContent = currentAdminUser;
-      const savedUrl = localStorage.getItem('sjc_gas_webapp_url');
-      if (savedUrl) document.getElementById('gasWebAppUrlInput').value = savedUrl;
+      const savedUrl = localStorage.getItem('sjc_gas_webapp_url') || DEFAULT_GAS_WEBAPP_URL;
+      document.getElementById('gasWebAppUrlInput').value = savedUrl;
       updateKpis();
       renderAdminTable();
+      syncFromGoogleSheets();
     });
   </script>
 </body>
